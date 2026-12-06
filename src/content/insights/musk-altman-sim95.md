@@ -10,7 +10,7 @@ hero:
 ogImageAlt: "Musk-Altman Lawsuit - structural identity incompatibility. SVRNOS."
 cta:
   - label: "Request an Institutional Briefing"
-    href: "mailto:ceo@svrnos.com?subject=SIM95%20Institutional%20Briefing%20Request"
+    href: "mailto:contact@svrnos.com?subject=SIM95%20Institutional%20Briefing%20Request"
 sources:
   - "[Musk v. Altman trial coverage, NPR](https://www.npr.org/2026/04/28/musk-altman-openai-trial)"
   - "[OpenAI defense: \"He didn't get his way\", CNN Business](https://www.cnn.com/business/2026/04/28/musk-altman-openai-trial)"

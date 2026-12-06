@@ -10,7 +10,7 @@ hero:
 ogImageAlt: "The Resume Is No Longer Evidence - SVRNOS Identity Insights"
 cta:
   - label: "Request an Institutional Briefing"
-    href: "mailto:ceo@svrnos.com?subject=SIM95%20Institutional%20Briefing%20Request"
+    href: "mailto:contact@svrnos.com?subject=SIM95%20Institutional%20Briefing%20Request"
 ---
 
 The resume is no longer evidence.
