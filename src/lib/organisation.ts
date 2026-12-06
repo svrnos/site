@@ -6,5 +6,5 @@ export const ORGANISATION = {
   name: "SVRNOS",
   url: SITE,
   logo: `${SITE}/favicon.svg`,
-  email: "ceo@svrnos.com",
+  email: "contact@svrnos.com",
 };
