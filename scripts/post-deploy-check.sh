@@ -46,6 +46,7 @@ FAILED_URLS=()
 # must-contain: optional additional string check (e.g., a key term, a section heading)
 declare -a CHECKS=(
   "/|Sovereign|SVRNOS"
+  "/|\"@type\":\"WebSite\"|\"@id\":\"https://svrnos.com/#organization\""
   "/insights|>Insights</h1>"
   "/research|<h1>"
   "/research/generation-gap|The Generation Gap"

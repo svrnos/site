@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { ORGANISATION, SITE } from "../lib/organisation";
 
 const numbers = [
   { v: "11", l: "Provisional patents filed" },
@@ -12,6 +14,24 @@ const numbers = [
   title="SVRNOS - Governance Infrastructure for Systems Under Pressure"
   description="SVRNOS is an independent research institute building governance infrastructure for complex systems, human and artificial, that distort under sustained pressure. Pre-registered research, diagnostic instruments, and structural safety testing."
 >
+  <Fragment slot="head">
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          ORGANISATION,
+          {
+            "@type": "WebSite",
+            "@id": `${SITE}/#website`,
+            name: "SVRNOS",
+            url: `${SITE}/`,
+            inLanguage: "en",
+            publisher: { "@id": ORGANISATION["@id"] },
+          },
+        ],
+      }}
+    />
+  </Fragment>
   <!-- Hero -->
   <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
     <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-7">

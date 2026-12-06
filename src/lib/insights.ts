@@ -5,7 +5,7 @@
 // instance bodies). The main article body uses Astro's real markdown renderer.
 // ============================================================================
 
-const SITE = "https://svrnos.com";
+import { ORGANISATION, SITE } from "./organisation";
 
 export interface InsightData {
   title: string;
@@ -125,7 +125,7 @@ export function buildJsonLd(d: InsightData, slug: string): Record<string, unknow
       name: d.title,
       description: d.description,
       url,
-      publisher: { "@type": "Organization", name: "SVRNOS", url: SITE },
+      publisher: ORGANISATION,
       isPartOf,
     };
   }
@@ -138,9 +138,9 @@ export function buildJsonLd(d: InsightData, slug: string): Record<string, unknow
     author: {
       "@type": "Person",
       name: authorName,
-      affiliation: { "@type": "Organization", name: "SVRNOS" },
+      affiliation: ORGANISATION,
     },
-    publisher: { "@type": "Organization", name: "SVRNOS", url: SITE },
+    publisher: ORGANISATION,
     datePublished: isoDate(d.date),
     url,
     ...(image ? { image: absUrl(image) } : {}),
