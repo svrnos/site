@@ -45,7 +45,8 @@ FAILED_URLS=()
 # title-or-heading: a string that MUST appear in the HTML (typically the article title or H1)
 # must-contain: optional additional string check (e.g., a key term, a section heading)
 declare -a CHECKS=(
-  "/|Sovereign|SVRNOS"
+  "/|Building products that put people|mailto:contact@svrnos.com"
+  "/products|Earlier product"
   "/|\"@type\":\"WebSite\"|\"@id\":\"https://svrnos.com/#organization\""
   "/insights|>Insights</h1>"
   "/research|<h1>"

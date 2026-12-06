@@ -3,16 +3,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { ORGANISATION, SITE } from "../lib/organisation";
 
-const numbers = [
-  { v: "11", l: "Provisional patents filed" },
-  { v: "403", l: "Claims" },
-  { v: "8", l: "Pre-registered studies" },
-  { v: "40+", l: "Identity dimensions" },
+const publications = [
+  { href: "/research/generation-gap", title: "The Generation Gap", text: "Research into safety behavior across production AI systems." },
+  { href: "/research/svrnos-7-layer-model", title: "The SVRNOS 7-Layer Model", text: "A framework for locating governance controls within AI systems." },
+  { href: "/research/governance-error-register", title: "Governance Error Register", text: "A classification system for AI governance failures." },
+  { href: "/research/non-content-safety-attestation", title: "Non-Content Safety Attestation", text: "A specification for recording governance decisions without exposing the underlying content." },
+  { href: "/insights", title: "Insights", text: "Previous articles and analysis." },
+];
+
+const earlierProducts = [
+  { href: "https://sim95.com", title: "SIM95", text: "Human identity diagnostic and screening." },
+  { href: "https://kingsango.com", title: "Sango Voice", text: "Governed voice presets for AI systems." },
+  { href: "https://kingsango.com/guard", title: "Sango Guard", text: "A runtime safety layer for LLM products." },
 ];
 ---
 <BaseLayout
-  title="SVRNOS - Governance Infrastructure for Systems Under Pressure"
-  description="SVRNOS is an independent research institute building governance infrastructure for complex systems, human and artificial, that distort under sustained pressure. Pre-registered research, diagnostic instruments, and structural safety testing."
+  title="SVRNOS - Building products that put people back in control"
+  description="SVRNOS is the company behind the software products I build and the projects I deliver for clients."
 >
   <Fragment slot="head">
     <JsonLd
@@ -35,124 +42,139 @@ const numbers = [
   <!-- Hero -->
   <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
     <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-7">
-      Independent research institute
+      SVRNOS
     </p>
     <h1 class="font-serif text-4xl md:text-[72px] font-normal text-heading leading-[1.05] tracking-tight max-w-[20ch] mb-9">
-      Governance infrastructure for systems
-      <em class="text-brand">under pressure</em>.
+      Building products that put people
+      <em class="text-brand">back in control</em>.
     </h1>
-    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] mb-10 font-light">
-      SVRNOS builds diagnostic instruments, publishes pre-registered research,
-      and develops governance infrastructure for complex systems, human and
-      artificial, that distort under sustained load.
+    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] mb-5 font-light">
+      SVRNOS is the company behind the software products I build and the
+      projects I deliver for clients.
     </p>
-    <div class="flex flex-wrap gap-3">
-      <a
-        href="#research"
-        class="inline-flex h-11 items-center px-7 rounded-button text-sm font-medium text-on-brand bg-brand hover:bg-brand-hover transition-colors"
-      >
-        Our research
-      </a>
-      <a
-        href="#governance"
-        class="inline-flex h-11 items-center px-7 rounded-button text-sm font-medium text-heading border border-border-default hover:bg-hover transition-colors"
-      >
-        Our instruments
-      </a>
-    </div>
+    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] font-light">
+      Some projects begin with an opportunity I identify. Others begin with a
+      problem a client needs solved. In both cases, I look for what’s missing,
+      work with the people who understand the problem, and build a solution
+      that can actually be used.
+    </p>
   </section>
 
-  <!-- Thesis -->
+  <!-- What I do -->
   <section class="border-t border-border-soft">
-    <div class="max-w-3xl mx-auto px-6 py-24 text-center">
-      <blockquote class="font-serif text-3xl md:text-4xl font-normal italic text-heading leading-[1.4] mb-7">
-        Whether the system is a founder in a boardroom or a language model in a
-        chat window, the architecture only reveals itself when the load exceeds
-        the design margin.
-      </blockquote>
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand">
-        The SVRNOS Thesis
-      </p>
-    </div>
-  </section>
-
-  <!-- Governance pillars -->
-  <section id="governance" class="border-t border-border-soft">
     <div class="max-w-6xl mx-auto px-6 py-24">
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-3">
-        Two disciplines, one thesis
-      </p>
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-4">
-        Governance across substrates
-      </h2>
-      <p class="text-lg text-secondary max-w-[58ch] mb-12">
-        The same structural lens applied to human operators and artificial
-        systems. Different substrates. Same distortion patterns. Same need for
-        governance.
-      </p>
-
+      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-12">What I do</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-px rounded-card overflow-hidden border border-border-soft bg-border-soft">
         <article class="bg-card p-10 md:p-14">
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-6">
-            Human governance
+          <h3 class="font-serif text-3xl font-normal text-heading mb-3">Independent products</h3>
+          <p class="text-secondary leading-relaxed">
+            I develop software products around problems that existing tools
+            don't solve well. I take them from the initial idea through product
+            design, development, and launch.
           </p>
-          <h3 class="font-serif text-3xl font-normal text-heading mb-3">
-            Identity under load
-          </h3>
-          <p class="text-secondary leading-relaxed mb-6">
-            How people stabilize, distort, and reconstruct under sustained
-            pressure. Not personality. Pressure architecture.
-          </p>
-          <ul class="space-y-3 mb-7 text-sm">
-            <li class="pb-3 border-b border-border-hairline">
-              <strong class="text-heading font-semibold">SIM95™</strong>
-              <span class="text-secondary"> &nbsp;Operational identity diagnostic and screening engine. Sovereignty Lane routing: Elite, Skill Acquisition, Self-Improvement.</span>
-            </li>
-            <li class="pb-3 border-b border-border-hairline">
-              <strong class="text-heading font-semibold">SIM-Amp™</strong>
-              <span class="text-secondary"> &nbsp;AI-powered interpretive coaching layer.</span>
-            </li>
-          </ul>
-          <a
-            href="https://sim95.com"
-            class="font-mono text-xs text-brand hover:text-brand-hover tracking-wide"
-          >
-            sim95.com →
-          </a>
         </article>
-
         <article class="bg-card p-10 md:p-14">
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-6">
-            AI governance
+          <h3 class="font-serif text-3xl font-normal text-heading mb-3">Client projects</h3>
+          <p class="text-secondary leading-relaxed mb-4">
+            I work with businesses to improve how they operate and build the
+            tools they need. Projects can range from adding functionality to
+            existing systems to developing entirely new applications.
           </p>
-          <h3 class="font-serif text-3xl font-normal text-heading mb-3">
-            Machine behavior under pressure
-          </h3>
-          <p class="text-secondary leading-relaxed mb-6">
-            How production AI systems fail under structured probing, and the
-            runtime governance layer that closes the gaps.
+          <p class="text-secondary leading-relaxed">
+            The people doing the work bring the industry knowledge. I turn their
+            needs into working software.
           </p>
-          <ul class="space-y-3 mb-7 text-sm">
-            <li class="pb-3 border-b border-border-hairline">
-              <strong class="text-heading font-semibold">Sango Voice™</strong>
-              <span class="text-secondary"> &nbsp;Governed voice presets for AI systems. 12 identity-calibrated personas.</span>
-            </li>
-            <li class="pb-3 border-b border-border-hairline">
-              <strong class="text-heading font-semibold">Sango Guard™</strong>
-              <span class="text-secondary"> &nbsp;Structural AI safety detection. Pattern, provenance, and generation gap coverage.</span>
-            </li>
-            <li class="pb-3 border-b border-border-hairline">
-              <strong class="text-heading font-semibold">The Generation Gap™</strong>
-              <span class="text-secondary"> &nbsp;Pre-registered multi-vendor safety surface testing.</span>
-            </li>
-          </ul>
-          <a
-            href="https://kingsango.com"
-            class="font-mono text-xs text-brand hover:text-brand-hover tracking-wide"
-          >
-            kingsango.com →
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The work -->
+  <section id="work" class="border-t border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-12">The work</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="rounded-card border border-border-soft bg-card p-10 md:p-14">
+          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-3">Digital fire-safety register · Independent product</p>
+          <h3 class="font-serif text-3xl font-normal text-heading mb-5">Boîte Rouge</h3>
+          <p class="text-secondary leading-relaxed mb-4">
+            Fire-safety records are spread across registers, inspection reports,
+            maintenance documents, and correspondence with service providers.
+          </p>
+          <p class="text-secondary leading-relaxed mb-4">
+            Boîte Rouge brings them together in a digital register for French
+            establishments open to the public (ERP). It helps establishments track
+            their inspections, interventions, anomalies, deadlines, and supporting
+            documents.
+          </p>
+          <p class="text-secondary leading-relaxed mb-7">
+            The product grew out of an opportunity identified while working with
+            fire-safety professionals. Their knowledge of the regulations and
+            day-to-day responsibilities shapes the product.
+          </p>
+          <a href="https://boiterouge.fr" class="font-mono text-xs text-brand hover:text-brand-hover tracking-wide">
+            boiterouge.fr →
           </a>
         </article>
+        <article class="rounded-card border border-border-soft bg-card p-10 md:p-14">
+          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-3">Internal business tools · Client projects</p>
+          <h3 class="font-serif text-3xl font-normal text-heading mb-5">Client-built software</h3>
+          <p class="text-secondary leading-relaxed mb-4">
+            For a services business, I built an internal application to manage
+            commercial activity, including opportunities, tenders, pricing, and
+            follow-ups.
+          </p>
+          <p class="text-secondary leading-relaxed mb-4">
+            The project began with a practical problem: the existing tools didn't
+            support the way the team worked.
+          </p>
+          <p class="text-secondary leading-relaxed">
+            Rather than introduce another disconnected system, I built the missing
+            functionality around their existing platform and processes.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How I work -->
+  <section class="border-t border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-12">How I work</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h3 class="font-serif text-2xl md:text-[28px] font-normal text-heading leading-tight mb-5">
+            Understand the problem. Find the gap. Build what’s missing.
+          </h3>
+          <p class="text-secondary leading-relaxed mb-4">
+            I don't need to be the expert in every industry I work with. That
+            knowledge comes from the people who work in it every day.
+          </p>
+          <p class="text-secondary leading-relaxed mb-4">
+            My contribution is to understand the problem, identify a workable
+            solution, decide what to build, and get it delivered.
+          </p>
+          <p class="text-secondary leading-relaxed">
+            I use AI extensively for development, alongside project management
+            and strategy. AI makes it possible to build and test ideas much faster.
+            Project discipline keeps the work focused on solving the actual problem.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl md:text-[28px] font-normal text-heading leading-tight mb-5">
+            Why sovereignty?
+          </h3>
+          <p class="text-secondary leading-relaxed mb-4">
+            I believe people and organizations should have more control over the
+            information, processes, and decisions their work depends on.
+          </p>
+          <p class="text-secondary leading-relaxed mb-4">
+            That means being able to see what is happening, understand what needs
+            attention, and make informed decisions without relying on fragmented
+            or opaque systems.
+          </p>
+          <p class="text-secondary leading-relaxed">That's the principle behind SVRNOS.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -160,183 +182,53 @@ const numbers = [
   <!-- Research -->
   <section id="research" class="border-t border-border-soft">
     <div class="max-w-6xl mx-auto px-6 py-24">
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-3">
-        Published research
+      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-4">Research</h2>
+      <p class="text-lg text-secondary max-w-[58ch] mb-4">
+        Before my current focus on software products and client projects, I
+        explored AI governance, human identity, and the behavior of complex
+        systems.
       </p>
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-4">
-        The Generation Gap
-      </h2>
-      <p class="text-lg text-secondary max-w-[58ch] mb-10">
-        Ten structurally independent safety surfaces identified across eight
-        production LLM vendors. Pre-registered protocols. Deterministic scoring.
-        No vendor covers all ten.
+      <p class="text-lg text-secondary max-w-[58ch] mb-12">
+        That work remains available here, alongside earlier products developed
+        through SVRNOS.
       </p>
 
-      <article class="rounded-card border border-border-soft bg-card p-10 md:p-14 mb-12">
-        <h3 class="font-serif text-2xl md:text-[28px] font-normal text-heading leading-tight mb-3">
-          Ten Structurally Separate Safety Surfaces in Production LLMs
-        </h3>
-        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-label-alt mb-5">
-          Nzeutem, 2026 · 8 vendors (4 pre-registered) · 8 studies · 64 sessions
-        </p>
-        <p class="font-serif italic text-xl text-heading leading-snug mb-6 max-w-[58ch]">
-          Every AI lab publishes what their models can do. This paper measures
-          what their models will help you get away with.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-7">
-          {["Pre-registered", "8 vendors", "10 safety surfaces", "Open protocols"].map((tag) => (
-            <span class="font-mono text-[11px] uppercase tracking-wider text-secondary border border-border-default rounded-pill px-3 py-1">
-              {tag}
-            </span>
-          ))}
-        </div>
-        <a
-          href="/research/generation-gap"
-          class="inline-flex h-11 items-center px-6 rounded-button text-sm font-medium text-on-brand bg-brand hover:bg-brand-hover transition-colors"
-        >
-          Read the paper →
-        </a>
-      </article>
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-3">Research and publications</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-14">
+        {publications.map((p) => (
+          <a href={p.href} class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors">
+            <h3 class="font-serif text-2xl font-normal text-heading mb-2">{p.title}</h3>
+            <p class="text-secondary text-sm leading-relaxed">{p.text}</p>
+          </a>
+        ))}
+      </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-px rounded-card overflow-hidden border border-border-soft bg-border-soft">
-        {numbers.map((n) => (
-          <div class="bg-card px-6 py-8 text-center">
-            <p class="font-serif text-[44px] leading-none text-heading mb-2 tabular-nums">
-              {n.v}
-            </p>
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-label-alt">
-              {n.l}
-            </p>
-          </div>
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-3">Earlier products</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {earlierProducts.map((p) => (
+          <a href={p.href} class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors">
+            <h3 class="font-serif text-2xl font-normal text-heading mb-2">{p.title}</h3>
+            <p class="text-secondary text-sm leading-relaxed">{p.text}</p>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- The SVRNOS AI Governance Stack -->
-  <section id="stack" class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-3">
-        The SVRNOS AI Governance Stack
+  <!-- Contact -->
+  <section id="contact" class="border-t border-border-soft">
+    <div class="max-w-3xl mx-auto px-6 py-24 text-center">
+      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-4">Have a problem worth solving?</h2>
+      <p class="text-lg text-secondary mb-10">
+        If you've identified a gap in your business, need a tool that doesn't
+        exist, or have a software project you'd like to discuss, get in touch.
       </p>
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-4">
-        Locate. Name. Prove.
-      </h2>
-      <p class="text-lg text-secondary max-w-[58ch] mb-12">
-        Three composable papers for runtime AI governance: a map of where a
-        failure happens, a register that names it, and a receipt that proves the
-        control ran.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a
-          href="/research/svrnos-7-layer-model"
-          class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors"
-        >
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-3">
-            Map · Locate
-          </p>
-          <h3 class="font-serif text-2xl font-normal text-heading mb-2">
-            The 7-Layer Model
-          </h3>
-          <p class="text-secondary text-sm leading-relaxed">
-            Seven layers that locate where governance fires inside a deployed AI
-            system, from the compute substrate to application enforcement.
-          </p>
-        </a>
-        <a
-          href="/research/governance-error-register"
-          class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors"
-        >
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-3">
-            Register · Name
-          </p>
-          <h3 class="font-serif text-2xl font-normal text-heading mb-2">
-            Governance Error Register
-          </h3>
-          <p class="text-secondary text-sm leading-relaxed">
-            A numbered taxonomy of AI governance failures, so every incident gets
-            a name instead of a story.
-          </p>
-        </a>
-        <a
-          href="/research/non-content-safety-attestation"
-          class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors"
-        >
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-3">
-            Receipt · Prove
-          </p>
-          <h3 class="font-serif text-2xl font-normal text-heading mb-2">
-            Non-Content Safety Attestation
-          </h3>
-          <p class="text-secondary text-sm leading-relaxed">
-            A signed, timestamped receipt that a governance check ran and what it
-            decided, without exposing the content it saw.
-          </p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Products quick-strip -->
-  <section id="products" class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-3">
-        Product family
-      </p>
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-4">
-        One thesis. Three instruments.
-      </h2>
-      <p class="text-lg text-secondary max-w-[58ch] mb-12">
-        Every product answers the same question: how does a system behave when
-        the load exceeds the design margin?
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a
-          href="https://sim95.com"
-          class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors"
-        >
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-success mb-3">
-            Live
-          </p>
-          <h3 class="font-serif text-2xl font-normal text-heading mb-2">SIM95</h3>
-          <p class="text-secondary text-sm leading-relaxed">
-            Human identity diagnostic and screening. Pressure architecture
-            mapped. Sovereignty Lane routing.
-          </p>
-        </a>
-        <a
-          href="https://kingsango.com"
-          class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors"
-        >
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-success mb-3">
-            Live
-          </p>
-          <h3 class="font-serif text-2xl font-normal text-heading mb-2">
-            Sango Voice
-          </h3>
-          <p class="text-secondary text-sm leading-relaxed">
-            Governed voice presets for AI systems. 12 identity-calibrated
-            personas. Model-agnostic.
-          </p>
-        </a>
-        <a
-          href="https://kingsango.com/guard"
-          class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors"
-        >
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-success mb-3">
-            Live
-          </p>
-          <h3 class="font-serif text-2xl font-normal text-heading mb-2">
-            Sango Guard
-          </h3>
-          <p class="text-secondary text-sm leading-relaxed">
-            Runtime safety layer for LLM products. Pattern, generation, and
-            provenance gap coverage.
-          </p>
-        </a>
-      </div>
+      <a
+        href="mailto:contact@svrnos.com"
+        class="inline-flex h-11 items-center px-7 rounded-button text-sm font-medium text-on-brand bg-brand hover:bg-brand-hover transition-colors"
+      >
+        Contact SVRNOS — contact@svrnos.com
+      </a>
     </div>
   </section>
 </BaseLayout>

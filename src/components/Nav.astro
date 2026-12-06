@@ -1,11 +1,10 @@
 ---
 const { current } = Astro.props as { current?: string };
 const links = [
-  { href: "/research", label: "Research", match: "research" },
-  { href: "/insights", label: "Insights", match: "insights" },
-  { href: "/products", label: "Products", match: "products" },
-  { href: "/patents", label: "Patents", match: "patents" },
-  { href: "/book", label: "Book", match: "book" },
+  { href: "/", label: "Home", match: "home" },
+  { href: "/#work", label: "Work", match: "work" },
+  { href: "/#research", label: "Research", match: "research" },
+  { href: "/#contact", label: "Contact", match: "contact" },
 ];
 ---
 <nav class="border-b border-border-soft bg-page/95 backdrop-blur-md sticky top-0 z-40">
@@ -27,11 +26,5 @@ const links = [
         </a>
       ))}
     </div>
-    <a
-      href="/access"
-      class="inline-flex h-9 items-center px-4 rounded-button text-sm font-medium text-on-brand bg-brand hover:bg-brand-hover transition-colors"
-    >
-      Researcher access
-    </a>
   </div>
 </nav>
