@@ -37,7 +37,15 @@ function rehypeArticleFigure() {
 export default defineConfig({
   site: "https://svrnos.com",
   trailingSlash: "never",
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/legacy/") })],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) =>
+        !page.includes("/legacy/") &&
+        !page.endsWith("/ask") &&
+        !page.endsWith("/svrnos-7-layer-model/updates"),
+    }),
+  ],
   markdown: {
     rehypePlugins: [rehypeArticleFigure],
   },

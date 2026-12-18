@@ -1,17 +1,47 @@
 @import "tailwindcss";
 @import "@svrnos/tokens/tokens.css";
 
-/* Map @svrnos/tokens onto Tailwind v4's theme so utility classes resolve to
- * canonical design-system values. svrnos stays light-only (no dark variant). */
+:root {
+  --svrnos-bg-page: oklch(0.955 0.014 88.7);
+  --svrnos-bg-card: oklch(0.955 0.014 88.7);
+  --svrnos-bg-muted: oklch(0.93 0.016 88.7);
+  --svrnos-bg-hover: oklch(0.93 0.016 88.7);
+  --svrnos-bg-selected: oklch(0.93 0.016 88.7);
+  --svrnos-text-heading: oklch(0.337 0.025 241.5);
+  --svrnos-text-strong: oklch(0.337 0.025 241.5);
+  --svrnos-text-body-primary: oklch(0.337 0.025 241.5);
+  --svrnos-text-body-secondary: oklch(0.46 0.02 242);
+  --svrnos-text-label: oklch(0.46 0.02 242);
+  --svrnos-text-label-alt: oklch(0.46 0.02 242);
+  --svrnos-text-muted: oklch(0.46 0.02 242);
+  --svrnos-text-on-brand: oklch(0.975 0.01 88.7);
+  --svrnos-text-inverse: oklch(0.975 0.01 88.7);
+  --svrnos-brand-primary: oklch(0.54 0.18 38);
+  --svrnos-brand-hover: oklch(0.337 0.025 241.5);
+  --svrnos-brand-active: oklch(0.337 0.025 241.5);
+  --svrnos-brand-ring: oklch(0.54 0.18 38 / 30%);
+  --svrnos-border-default: oklch(0.337 0.025 241.5 / 24%);
+  --svrnos-border-soft: oklch(0.337 0.025 241.5 / 24%);
+  --svrnos-border-subtle: oklch(0.337 0.025 241.5 / 24%);
+  --svrnos-border-hairline: oklch(0.337 0.025 241.5 / 12%);
+  --svrnos-radius-button: 0;
+  --svrnos-radius-input: 0;
+  --svrnos-radius-card: 0;
+  --svrnos-font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --svrnos-font-serif: var(--svrnos-font-sans);
+  --svrnos-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
 @theme inline {
-  /* Colors — surface */
+  --color-background: var(--svrnos-bg-page);
+  --color-foreground: var(--svrnos-text-heading);
+  --color-primary: var(--svrnos-brand-primary);
+  --color-primary-foreground: var(--svrnos-text-on-brand);
   --color-page: var(--svrnos-bg-page);
   --color-card: var(--svrnos-bg-card);
   --color-hover: var(--svrnos-bg-hover);
   --color-selected: var(--svrnos-bg-selected);
   --color-muted: var(--svrnos-bg-muted);
-
-  /* Colors — text */
   --color-heading: var(--svrnos-text-heading);
   --color-body: var(--svrnos-text-body-primary);
   --color-secondary: var(--svrnos-text-body-secondary);
@@ -20,19 +50,13 @@
   --color-strong: var(--svrnos-text-strong);
   --color-inverse: var(--svrnos-text-inverse);
   --color-on-brand: var(--svrnos-text-on-brand);
-
-  /* Colors — brand */
   --color-brand: var(--svrnos-brand-primary);
   --color-brand-hover: var(--svrnos-brand-hover);
   --color-brand-active: var(--svrnos-brand-active);
-
-  /* Colors — borders */
   --color-border: var(--svrnos-border-default);
   --color-border-soft: var(--svrnos-border-soft);
   --color-border-subtle: var(--svrnos-border-subtle);
   --color-border-hairline: var(--svrnos-border-hairline);
-
-  /* Colors — feedback */
   --color-success: var(--svrnos-feedback-success);
   --color-success-soft: var(--svrnos-feedback-success-soft);
   --color-warning: var(--svrnos-feedback-warning);
@@ -41,453 +65,494 @@
   --color-error-soft: var(--svrnos-feedback-error-soft);
   --color-info: var(--svrnos-feedback-info);
   --color-info-soft: var(--svrnos-feedback-info-soft);
-
-  /* Fonts — driven by Google Fonts links in BaseLayout */
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-
-  /* Radius */
+  --font-sans: var(--svrnos-font-sans);
+  --font-serif: var(--svrnos-font-serif);
+  --font-mono: var(--svrnos-font-mono);
   --radius-button: var(--svrnos-radius-button);
   --radius-card: var(--svrnos-radius-card);
   --radius-pill: var(--svrnos-radius-pill);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  [role="button"],
+  select,
+  label[for],
+  summary,
+  tr[data-href],
+  [data-clickable="true"] {
+    cursor: pointer;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@utility page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 48rem) {
+    padding-inline: 2.5rem;
+  }
 }
 
-body {
-  background-color: var(--svrnos-bg-page);
-  color: var(--svrnos-text-body-primary);
-  font-family: var(--svrnos-font-sans);
-  font-size: var(--svrnos-font-body);
-  line-height: var(--svrnos-font-body-line);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@utility type-display {
+  font-size: clamp(2.75rem, 8.4vw, 8.75rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
 }
 
-/* Pointer cursor on every clickable thing — same rule sim95 + kingsango use. */
-a,
-button,
-[role="button"],
-select,
-label[for],
-summary,
-tr[data-href],
-[data-clickable="true"] {
-  cursor: pointer;
+@utility type-statement {
+  font-size: clamp(2.25rem, 5.8vw, 6rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
 }
 
-/* Editorial article typography — single source of truth for fonts and sizes.
- * Edit these CSS variables to retune type across every article on the site;
- * .prose-svrnos rules below reference them, so changes propagate everywhere. */
-:root {
-  /* Body */
-  --prose-body-size: 18px;
-  --prose-body-line: 30px;
-  --prose-body-margin-bottom: 20px;
-
-  /* Headings */
-  --prose-h2-size: 28px;
-  --prose-h2-line: 36px;
-  --prose-h2-weight: 600;
-  --prose-h2-tracking: -0.012em;
-  --prose-h2-margin-top: 56px;
-  --prose-h2-margin-bottom: 16px;
-
-  --prose-h3-size: 20px;
-  --prose-h3-line: 28px;
-  --prose-h3-weight: 600;
-  --prose-h3-margin-top: 40px;
-  --prose-h3-margin-bottom: 12px;
-
-  /* Lists, hr, blockquote, code */
-  --prose-list-padding-left: 24px;
-  --prose-li-margin-bottom: 8px;
-  --prose-hr-margin: 48px;
-  --prose-blockquote-size: 24px;
-  --prose-code-size: 0.9em;
-
-  /* Article-element spacing — used by .article-supplement, .article-callout etc. */
-  --article-element-margin: 28px;
-  --article-element-padding: 20px 24px;
-  --article-element-radius: var(--svrnos-radius-card);
-  --article-supplement-size: 14px;
-  --article-supplement-line: 1.7;
-  --article-sources-size: 14px;
-
-  /* Article column width */
-  --prose-max-width: 68ch;
+@utility type-section {
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
 }
 
-/* Editorial article body — applied by ArticleLayout. Uses the report-page
- * type system: tight tracking on heads, generous body, serif accent on display.
- * Sizes/weights/spacing all driven by the CSS variables above. */
+@utility type-entry {
+  font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility type-row {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+@utility type-lede {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility link-signal {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  &:hover {
+    color: var(--color-foreground);
+  }
+}
+
+@utility button-signal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 1.125rem 1.75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: background-color 120ms linear;
+  &:hover {
+    background-color: var(--color-foreground);
+  }
+}
+
+@utility copy {
+  max-width: 38rem;
+  text-wrap: pretty;
+  & > * + * {
+    margin-top: 1em;
+  }
+}
+
+@utility register {
+  border-bottom: 1px solid var(--color-border);
+  & > li {
+    border-top: 1px solid var(--color-border);
+    padding-block: 0.875rem;
+  }
+}
+
 .prose-svrnos {
-  color: var(--svrnos-text-body-primary);
-  font-size: var(--prose-body-size);
-  line-height: var(--prose-body-line);
-  max-width: var(--prose-max-width);
+  max-width: 42rem;
+  color: var(--color-foreground);
+  font-size: 1.125rem;
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 .prose-svrnos h2 {
-  color: var(--svrnos-text-heading);
-  font-size: var(--prose-h2-size);
-  line-height: var(--prose-h2-line);
-  font-weight: var(--prose-h2-weight);
-  letter-spacing: var(--prose-h2-tracking);
-  margin-top: var(--prose-h2-margin-top);
-  margin-bottom: var(--prose-h2-margin-bottom);
+  margin-top: 2.6em;
+  margin-bottom: 0.6em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--color-foreground);
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
 }
 .prose-svrnos h3 {
-  color: var(--svrnos-text-heading);
-  font-size: var(--prose-h3-size);
-  line-height: var(--prose-h3-line);
-  font-weight: var(--prose-h3-weight);
-  margin-top: var(--prose-h3-margin-top);
-  margin-bottom: var(--prose-h3-margin-bottom);
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.prose-svrnos h4 {
+  margin-top: 1.6em;
+  margin-bottom: 0.4em;
+  font-weight: 600;
 }
 .prose-svrnos p {
-  margin-bottom: var(--prose-body-margin-bottom);
+  margin-bottom: 1.15em;
 }
 .prose-svrnos :where(a):not(.not-prose, .not-prose *) {
-  color: var(--svrnos-brand-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--svrnos-border-default);
-  text-underline-offset: 4px;
+  color: var(--color-primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 .prose-svrnos :where(a):not(.not-prose, .not-prose *):hover {
-  text-decoration-color: var(--svrnos-brand-primary);
+  color: var(--color-foreground);
 }
 .prose-svrnos strong {
-  color: var(--svrnos-text-heading);
   font-weight: 600;
 }
 .prose-svrnos em {
   font-style: italic;
 }
-.prose-svrnos ul,
-.prose-svrnos ol {
-  margin-bottom: var(--prose-body-margin-bottom);
-  padding-left: var(--prose-list-padding-left);
+.prose-svrnos :where(ul, ol):not(.not-prose, .not-prose *) {
+  margin-bottom: 1.15em;
+  border-bottom: 1px solid var(--color-border);
 }
-.prose-svrnos li {
-  margin-bottom: var(--prose-li-margin-bottom);
+.prose-svrnos :where(ul, ol):not(.not-prose, .not-prose *) > li {
+  border-top: 1px solid var(--color-border);
+  padding-block: 0.6em;
+}
+.prose-svrnos :where(ol):not(.not-prose, .not-prose *) {
+  counter-reset: prose-ol;
+}
+.prose-svrnos :where(ol):not(.not-prose, .not-prose *) > li {
+  position: relative;
+  padding-left: 3rem;
+  counter-increment: prose-ol;
+}
+.prose-svrnos :where(ol):not(.not-prose, .not-prose *) > li::before {
+  content: counter(prose-ol, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 2.4;
+}
+.prose-svrnos li > :last-child {
+  margin-bottom: 0;
 }
 .prose-svrnos blockquote {
-  font-family: var(--svrnos-font-serif);
-  font-size: var(--prose-blockquote-size);
-  line-height: 1.4;
-  font-style: italic;
-  color: var(--svrnos-text-heading);
-  border-left: 3px solid var(--svrnos-brand-primary);
-  padding-left: 20px;
-  margin: 32px 0;
+  margin: 2em 0;
+  border-left: 2px solid var(--color-foreground);
+  padding-left: 1.25rem;
+  font-size: 1.3125rem;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
 }
 .prose-svrnos hr {
+  margin: 2.5em 0;
   border: 0;
-  border-top: 1px solid var(--svrnos-border-default);
-  margin: var(--prose-hr-margin) 0;
+  border-top: 1px solid var(--color-foreground);
 }
 .prose-svrnos code {
-  font-family: var(--svrnos-font-mono);
-  font-size: var(--prose-code-size);
-  background: var(--svrnos-bg-muted);
-  padding: 1px 6px;
-  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-muted);
+  padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+}
+.prose-svrnos .ger-wide {
+  overflow-x: auto;
+}
+@media (max-width: 47.99rem) {
+  .prose-svrnos table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 .prose-svrnos pre {
-  font-family: var(--svrnos-font-mono);
-  background: var(--svrnos-bg-muted);
-  border: 1px solid var(--svrnos-border-default);
-  border-radius: var(--svrnos-radius-card);
-  padding: 16px 20px;
+  margin-bottom: 1.5em;
+  border: 1px solid var(--color-border);
+  background: var(--color-muted);
+  padding: 1rem 1.25rem;
   overflow-x: auto;
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   line-height: 1.6;
-  margin-bottom: 24px;
 }
-
-/* Editorial article elements — used across insight and research pages.
- * These are page-content elements, not page-chrome. Pair with .prose-svrnos. */
-
-/* Category badge — small uppercase pill above the meta supplement on
- * non-GER insight pages (Governance, Identity, etc.). */
-.article-cat-tag {
-  display: inline-block;
-  font-family: var(--svrnos-font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+.prose-svrnos pre code {
+  background: none;
+  padding: 0;
+}
+.prose-svrnos table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.prose-svrnos th {
+  border-bottom: 1px solid var(--color-foreground);
+  padding: 0.6em 1em 0.6em 0;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 3px;
-  margin-bottom: 16px;
 }
-.article-cat-tag-governance {
-  background: #fef3e2;
-  color: #92400e;
+.prose-svrnos td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.7em 1em 0.7em 0;
+  vertical-align: top;
 }
-.article-cat-tag-identity {
-  background: #eef2ff;
-  color: #3730a3;
+.prose-svrnos figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
 }
 
-/* End-of-article CTA block — used on insight pages with a "Request a
- * Governance Briefing" or similar call-to-action. */
 .article-cta {
-  margin: 44px 0;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2.75rem 0;
 }
-/* Scoped with .prose-svrnos parent so this rule wins over the prose
- * link styling (line ~159) which has specificity 0,1,1. Without this,
- * the prose rule recolors the CTA anchor to brand-primary — same as
- * the button background — rendering the label invisible. */
 .prose-svrnos .article-cta-btn,
 .article-cta-btn {
-  display: inline-block;
-  font-family: var(--svrnos-font-sans);
-  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 1.125rem 1.75rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  color: var(--svrnos-text-on-brand);
-  background: var(--svrnos-brand-primary);
-  padding: 14px 28px;
-  border-radius: 6px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  letter-spacing: 0.01em;
+  transition: background-color 120ms linear;
 }
 .prose-svrnos .article-cta-btn:hover,
 .article-cta-btn:hover {
-  background: var(--svrnos-brand-hover);
-  color: var(--svrnos-text-on-brand);
-  text-decoration: none;
+  background-color: var(--color-foreground);
+  color: var(--color-primary-foreground);
 }
 
-.article-supplement {
-  font-family: var(--svrnos-font-sans);
-  font-size: var(--article-supplement-size);
-  line-height: var(--article-supplement-line);
-  color: var(--svrnos-text-body-secondary);
-  border-top: 1px solid var(--svrnos-border-default);
-  border-bottom: 1px solid var(--svrnos-border-default);
-  padding: 16px 0;
-  margin: 0 0 32px;
-}
-.article-supplement div {
-  display: flex;
-  gap: 12px;
-}
-.article-supplement dt {
-  font-weight: 600;
-  color: var(--svrnos-text-heading);
-  min-width: 92px;
-}
-.article-supplement dd {
-  margin: 0;
-  flex: 1;
-}
-
-/* ============================================================================
- * Research paper shell — used by every paper via ResearchPaper.astro.
- * Meta block, hero figure, sticky left rail with scroll-spy.
- * Surface-neutral: GER, NCSA, Generation Gap, 7-Layer Model all share it.
- * ============================================================================ */
-
-/* Frontmatter wrapper — keeps the meta block at reading-column width above the
- * 2-col grid. Hero figure inside has its own max-width and centers itself. */
-.paper-frontmatter {
-  max-width: 68ch;
-  margin: 0 auto;
-}
-
+.article-supplement,
 .paper-meta {
-  font-family: var(--svrnos-font-sans);
-  font-size: var(--article-supplement-size);
-  line-height: var(--article-supplement-line);
-  color: var(--svrnos-text-body-secondary);
-  border-top: 1px solid var(--svrnos-border-default);
-  border-bottom: 1px solid var(--svrnos-border-default);
-  padding: 16px 0;
-  margin: 0 0 32px;
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--color-foreground);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.875rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
+.article-supplement div,
 .paper-meta div {
   display: flex;
-  gap: 12px;
+  gap: 1rem;
   align-items: baseline;
 }
+.article-supplement div + div,
 .paper-meta div + div {
-  margin-top: 6px;
+  margin-top: 0.4rem;
 }
+.article-supplement dt,
 .paper-meta dt {
-  font-weight: 600;
-  color: var(--svrnos-text-heading);
-  min-width: 80px;
+  flex: none;
+  min-width: 7rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
+.article-supplement dd,
 .paper-meta dd {
   margin: 0;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
+.article-supplement a,
 .paper-meta a {
-  color: var(--svrnos-brand-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--svrnos-border-default);
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.15s ease;
+  color: var(--color-primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  overflow-wrap: anywhere;
 }
+.article-supplement a:hover,
 .paper-meta a:hover {
-  text-decoration-color: var(--svrnos-brand-primary);
-}
-.paper-meta a:focus-visible {
-  outline: 2px solid var(--svrnos-brand-ring, rgba(47, 93, 80, 0.25));
-  outline-offset: 2px;
-  border-radius: 2px;
+  color: var(--color-foreground);
 }
 
 .paper-hero {
-  margin: 0 auto 48px;
-  max-width: 460px;
-  border-radius: var(--svrnos-radius-card);
-  overflow: hidden;
-  border: 1px solid var(--svrnos-border-default);
+  margin: 0 0 3rem;
+  max-width: 28rem;
+  border: 1px solid var(--color-border);
 }
 .paper-hero img {
   display: block;
   width: 100%;
   height: auto;
 }
-
-/* Two-column layout: sticky left rail + body content.
- * Mobile collapses to single column with rail hidden (see media query below). */
 .paper-layout {
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 48px;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 3rem;
   align-items: start;
 }
-
 .paper-rail {
   position: sticky;
-  top: 24px;
-  max-height: calc(100vh - 48px);
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
   overflow-y: auto;
-  font-family: var(--svrnos-font-sans);
-  font-size: 13px;
-  line-height: 1.5;
-  padding: 4px 0;
+  border-top: 1px solid var(--color-foreground);
+  padding-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 .paper-rail-title {
-  font-size: 11px;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--svrnos-text-label-alt, var(--svrnos-text-label));
-  margin: 0 0 12px;
 }
 .paper-rail-list,
 .paper-rail-sublist {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 .paper-rail-list > li {
-  margin: 0 0 8px;
+  margin: 0 0 0.25rem;
 }
 .paper-rail-sublist {
-  margin: 6px 0 12px;
-  padding-left: 12px;
-  border-left: 1px solid var(--svrnos-border-default);
-}
-.paper-rail-sublist > li {
-  margin: 0 0 4px;
+  margin: 0.25rem 0 0.75rem 0.75rem;
 }
 .paper-rail a {
   display: block;
-  padding: 4px 0 4px 10px;
-  color: var(--svrnos-text-body-secondary);
-  text-decoration: none;
   border-left: 2px solid transparent;
-  transition: color 120ms ease, border-color 120ms ease;
+  padding: 0.25rem 0 0.25rem 0.625rem;
+  color: var(--color-secondary);
+  transition: color 120ms linear, border-color 120ms linear;
 }
-.paper-rail a:hover {
-  color: var(--svrnos-text-heading);
-}
+.paper-rail a:hover,
 .paper-rail a.is-parent-active {
-  color: var(--svrnos-text-heading);
+  color: var(--color-foreground);
 }
 .paper-rail a.is-active {
-  color: var(--svrnos-text-heading);
+  border-left-color: var(--color-primary);
+  color: var(--color-foreground);
   font-weight: 600;
-  border-left-color: var(--svrnos-brand-primary);
 }
-
-/* Shared paper-body tables. Used by 7L, NCSA, GG, future research papers.
- * GER keeps its own .ger-table for now (effectively identical styling). */
 .paper-table {
   width: 100%;
+  margin: 0 0 1.5rem;
   border-collapse: collapse;
-  font-family: var(--svrnos-font-sans);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
-  margin: 0 0 24px;
 }
 .paper-table thead th {
-  font-weight: 600;
+  border-bottom: 1px solid var(--color-foreground);
+  padding: 0.6rem 0.75rem 0.6rem 0;
   text-align: left;
-  color: var(--svrnos-text-label);
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 10px 12px;
-  border-bottom: 2px solid var(--svrnos-border-default);
-  background: var(--svrnos-bg-muted);
 }
 .paper-table td {
-  padding: 14px 12px;
-  border-bottom: 1px solid var(--svrnos-border-soft);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.85rem 0.75rem 0.85rem 0;
   vertical-align: top;
 }
-.paper-table tr:last-child td {
-  border-bottom: none;
-}
-
-/* References list — flat numbered/unnumbered list with comfortable line-height. */
 .paper-references {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
-
-/* In-paper figures. Centered, full body-column width, with caption underneath. */
 .paper-figure {
-  margin: 40px 0;
+  margin: 2.5rem 0;
   max-width: 100%;
 }
 .paper-figure img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--svrnos-radius-card);
 }
 .paper-figure figcaption {
-  font-family: var(--svrnos-font-sans);
-  font-size: 13px;
+  margin-top: 0.75rem;
+  color: var(--color-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--svrnos-text-label-alt, var(--svrnos-text-label));
-  margin-top: 12px;
-  text-align: center;
 }
-
-/* Body column. prose-svrnos is applied here for article styling, but we
- * override its 68ch cap (the column itself is wider) and instead constrain
- * the reading flow on prose elements directly. Block-level callouts
- * (.ger-wide, tables, figures) get the full column width. */
 .paper-body.prose-svrnos {
   max-width: none;
-  min-width: 0; /* allow grid item to shrink so wide tables don't overflow */
+  min-width: 0;
 }
 .paper-body > p,
 .paper-body > h2,
@@ -495,21 +560,17 @@ tr[data-href],
 .paper-body > h4,
 .paper-body > ol,
 .paper-body > ul,
-.paper-body > blockquote {
-  max-width: 68ch;
+.paper-body > blockquote,
+.paper-body > .paper-meta {
+  max-width: 42rem;
 }
-/* Anchor jumps land below the sticky top nav (~64px) plus breathing room. */
 .paper-body :where(h2, h3, h4)[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 1.5rem;
 }
-/* Wide breakouts (tables, figure rows) fill the column instead of escaping
- * viewport-wide — viewport escape collided with the left rail. */
-.paper-body .ger-wide,
-.paper-body .paper-wide {
+.paper-body .ger-wide {
   max-width: 100%;
   margin-inline: 0;
 }
-
 @media (max-width: 899px) {
   .paper-layout {
     display: block;
@@ -519,113 +580,73 @@ tr[data-href],
   }
 }
 
-.article-definition {
-  background: var(--svrnos-bg-card);
-  border: 1px solid var(--svrnos-border-default);
-  border-left: 3px solid var(--svrnos-brand-primary);
-  border-radius: var(--article-element-radius);
-  padding: var(--article-element-padding);
-  margin: var(--article-element-margin) 0;
-}
-.article-definition-label {
-  font-family: var(--svrnos-font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--svrnos-brand-primary);
-  margin: 0 0 8px;
-}
-.article-definition p:last-child {
-  font-style: italic;
-  color: var(--svrnos-text-body-secondary);
-  margin: 0;
-}
-
 .article-callout {
-  background: var(--svrnos-bg-card);
-  border: 1px solid var(--svrnos-border-default);
-  border-left: 3px solid var(--svrnos-brand-primary);
-  border-radius: var(--article-element-radius);
-  padding: var(--article-element-padding);
-  margin: var(--article-element-margin) 0;
+  margin: 1.75rem 0;
+  border-top: 1px solid var(--color-foreground);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 0;
 }
 .article-callout p:last-child {
   margin-bottom: 0;
 }
-
 .article-sources {
-  font-size: var(--article-sources-size);
-  color: var(--svrnos-text-label-alt);
-  margin: 24px 0;
-}
-.article-sources ul {
-  padding-left: 20px;
-  margin: 0;
-}
-.article-sources li {
-  margin: 8px 0;
+  margin: 1.5rem 0;
+  color: var(--color-secondary);
+  font-size: 0.875rem;
 }
 
-/* Documented-instances list — used by GER-404 and GER-501 index pages.
- * Two-column layout (date + body) on desktop, stacked on mobile. */
 .article-instance-list {
-  list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--svrnos-border-default);
+  list-style: none;
+  border-top: 1px solid var(--color-foreground);
 }
 .article-instance {
-  padding: 32px 0;
-  border-bottom: 1px solid var(--svrnos-border-default);
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 28px;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.75rem;
   align-items: start;
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.75rem 0;
 }
 .article-instance-date {
-  font-family: var(--svrnos-font-sans);
-  font-size: 13px;
-  color: var(--svrnos-text-label-alt);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  padding-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   line-height: 1.5;
-  padding-top: 4px;
+  text-transform: uppercase;
 }
 .article-instance-body p {
-  margin: 0 0 10px;
-  font-size: 17px;
-  color: var(--svrnos-text-body-secondary);
+  margin: 0 0 0.6rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
 }
 .article-instance-body p:last-child {
   margin-bottom: 0;
 }
 .article-instance-links {
-  font-family: var(--svrnos-font-sans);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .article-instance-links a {
-  margin-right: 16px;
+  margin-right: 1rem;
+  color: var(--color-primary);
+  text-decoration-line: underline;
+  text-underline-offset: 0.3em;
 }
 @media (max-width: 600px) {
   .article-instance {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 0.5rem;
   }
   .article-instance-date {
     padding-top: 0;
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Article figures (hero via ArticleFigure component; inline via rehype wrap).
-   Global so component-rendered and markdown-rendered images share styling.
-   --------------------------------------------------------------------------- */
 .article-figure {
   position: relative;
-  margin: 32px 0;
-  border-radius: 6px;
+  margin: 2rem 0;
   overflow: hidden;
 }
 .article-figure-hero {
@@ -639,17 +660,141 @@ tr[data-href],
 .article-figure::after {
   content: "SVRNOS.COM";
   position: absolute;
-  bottom: 10px;
-  right: 10px;
-  font-family: var(--svrnos-font-sans);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(251, 250, 246, 0.82);
-  background: rgba(20, 20, 15, 0.45);
-  padding: 4px 9px;
-  border-radius: 3px;
+  right: 0;
+  bottom: 0;
+  background: var(--color-foreground);
+  padding: 0.25rem 0.6rem;
+  color: var(--color-background);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
   pointer-events: none;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+}
+
+.form-page > p {
+  margin-top: 1rem;
+  max-width: 42rem;
+  color: var(--color-secondary);
+}
+.form-page > h1 + p {
+  margin-top: 2rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.32;
+  color: var(--color-foreground);
+}
+.form-page > ul {
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.form-page > ul > li {
+  border-top: 1px solid var(--color-border);
+  padding-block: 0.75rem;
+}
+.form-page .products {
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-foreground);
+  padding-top: 1.25rem;
+}
+.form-page .prod {
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 1rem;
+}
+.form-page .prod:last-child {
+  border-bottom: 0;
+}
+.form-page .prod-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.form-page .prod-desc {
+  margin-top: 0.35rem;
+  max-width: 42rem;
+  color: var(--color-secondary);
+}
+.form-page .prod-desc a,
+.form-page .footer-link a {
+  color: var(--color-primary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.form-page .prod-desc a:hover,
+.form-page .footer-link a:hover {
+  color: var(--color-foreground);
+}
+.form-card {
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-foreground);
+  padding-top: 0.5rem;
+}
+.form-card label {
+  display: block;
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+.form-card input,
+.form-card textarea,
+.form-card select {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: 1rem;
+}
+.form-card input:focus,
+.form-card textarea:focus,
+.form-card select:focus {
+  border-color: var(--color-foreground);
+  outline: none;
+}
+.form-card .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.form-card button,
+.form-card a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 120ms linear;
+}
+.form-card button:hover,
+.form-card a.btn:hover {
+  background: var(--color-foreground);
+}
+.form-card a.btn.secondary {
+  background: transparent;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-foreground);
+}
+.form-card a.btn.secondary:hover {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+.form-card .small {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+}
+.form-page .footer-link {
+  margin-top: 4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }

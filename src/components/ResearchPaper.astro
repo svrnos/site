@@ -111,17 +111,6 @@ const {
     </Fragment>
   )}
 
-  <div class="paper-frontmatter">
-    <dl class="paper-meta">
-      <div><dt>Author</dt><dd>{meta.author}</dd></div>
-      <div><dt>Version</dt><dd>{meta.version}</dd></div>
-      <div><dt>Cite as</dt><dd set:html={meta.citeAs}></dd></div>
-      {meta.doi && (
-        <div><dt>DOI</dt><dd><a href={meta.doi}>{meta.doi}</a></dd></div>
-      )}
-    </dl>
-  </div>
-
   <div class="paper-layout">
     <aside class="paper-rail" aria-label="Paper contents">
       <p class="paper-rail-title">Contents</p>
@@ -142,6 +131,14 @@ const {
     </aside>
 
     <div class="paper-body prose-svrnos">
+      <dl class="paper-meta">
+        <div><dt>Author</dt><dd>{meta.author}</dd></div>
+        <div><dt>Version</dt><dd>{meta.version}</dd></div>
+        <div><dt>Cite as</dt><dd set:html={meta.citeAs}></dd></div>
+        {meta.doi && (
+          <div><dt>DOI</dt><dd><a href={meta.doi}>{meta.doi}</a></dd></div>
+        )}
+      </dl>
       {hero && (
         <figure class="paper-hero">
           <img src={hero.src} alt={hero.alt} loading="lazy" />

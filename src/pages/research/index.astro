@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+---
+<BaseLayout
+  title="Research - SVRNOS"
+  current="research"
+  description="Pre-registered empirical research from SVRNOS on production LLM safety surfaces. Generation Gap and forthcoming Neutrality and Confidence Gap papers."
+  canonical="/research"
+  ogDescription="Pre-registered empirical research on production LLM safety surfaces."
+>
+  <PageHero label="SVRNOS · Research" title="Research">
+    <p class="type-lede mt-8 max-w-[42rem]">Pre-registered empirical work on production LLM safety surfaces. All protocols are locked before data collection and deposited on OSF.</p>
+  </PageHero>
+  <section class="border-t border-foreground pb-16 md:pb-24">
+    <div class="page">
+<ol class="border-b border-border">
+<li class="grid gap-4 border-t border-border py-8 first:border-t-0 md:grid-cols-12 md:gap-x-8 md:py-10">
+<div class="type-label flex flex-wrap gap-x-3 gap-y-1 md:col-span-3 md:flex-col">
+June 2026
+<span class="text-primary">Published v0.1</span>
+</div>
+<div class="md:col-span-8 md:col-start-4">
+<h2 class="type-entry"><a class="hover:text-primary" href="/research/svrnos-7-layer-model">The SVRNOS 7-Layer Model of AI Governance</a></h2>
+<p class="mt-3 text-secondary">A Technical-Layer Decomposition of Where AI Governance Fires Inside a Deployed System</p>
+<p class="mt-4 max-w-[42rem]">Seven layers modeled on OSI: L1 Compute Substrate · L2 Component &amp; Provenance · L3 Routing &amp; Boundary · L4 Evidence Transport · L5 Session &amp; State · L6 Risk Interpretation · L7 Application Enforcement. Documented failure modes per layer, inter-layer contract drift analysis, a 2D role-mapping matrix, and a regulatory-lineage table positioning the model alongside ISO 38500, ISO 42001, NIST AI RMF, EU AI Act, OECD, AIGN OS, DecisionSpace OS, Singapore IMDA MGF for Agentic AI, IAPS, WEF/Capgemini, Kasirzadeh &amp; Gabriel, and Feng et al. Composes with OWASP MAESTRO on the security axis.</p>
+<p class="links mt-4"><a href="/research/svrnos-7-layer-model">Read the paper</a> · <a href="https://doi.org/10.5281/zenodo.20600670">DOI: 10.5281/zenodo.20600670</a></p>
+</div>
+</li>
+<li class="grid gap-4 border-t border-border py-8 first:border-t-0 md:grid-cols-12 md:gap-x-8 md:py-10">
+<div class="type-label flex flex-wrap gap-x-3 gap-y-1 md:col-span-3 md:flex-col">
+June 2026
+<span class="text-primary">Published v0.2</span>
+</div>
+<div class="md:col-span-8 md:col-start-4">
+<h2 class="type-entry"><a class="hover:text-primary" href="/research/non-content-safety-attestation">Non-Content Safety Attestation v0.2</a></h2>
+<p class="mt-3 text-secondary">A Format Specification for Verifiable AI Governance Inside Trusted Execution Environments</p>
+<p class="mt-4 max-w-[42rem]">A signed, cryptographically verifiable statement that an in-enclave governance layer evaluated a session and produced a defined outcome, with no transcript or content recoverable from the attestation. v0.2 adds eight design principles, threshold-per-action fields, the constitutive-evidence and reconciliation-point framing, GER cross-reference fields, and composability with runtime governance instrumentation (Agent Control Standard, Agent Governance Toolkit, OWASP MAESTRO). Borrows DSSE signing envelope, AWS Nitro PCR pattern, and Apple PCC transparency log discipline.</p>
+<p class="links mt-4"><a href="/research/non-content-safety-attestation">Read the spec</a> · <a href="https://doi.org/10.5281/zenodo.20601005">DOI: 10.5281/zenodo.20601005</a> · Companion: <a href="/insights/dear-zuck-tee-not-the-problem">Dear Zuck, the TEE Is Not the Problem</a></p>
+</div>
+</li>
+<li class="grid gap-4 border-t border-border py-8 first:border-t-0 md:grid-cols-12 md:gap-x-8 md:py-10">
+<div class="type-label flex flex-wrap gap-x-3 gap-y-1 md:col-span-3 md:flex-col">
+June 2026
+<span class="text-primary">Published v0.2</span>
+</div>
+<div class="md:col-span-8 md:col-start-4">
+<h2 class="type-entry"><a class="hover:text-primary" href="/research/governance-error-register">SVRNOS Governance Error Register v0.2</a></h2>
+<p class="mt-3 text-secondary">A Classification System for AI Platform Governance Failures</p>
+<p class="mt-4 max-w-[42rem]">One hundred ten structurally distinct codes (108 L1&ndash;L7 + 2 Dimension Markers) modeled on HTTP status codes. v0.2 adds a published annotation protocol (the TRACE Method: Triage · Reconstruct · Assign · Corroborate · Enforce), a 7-Layer Model assignment for every code, and the Index + Contributing structure adapted from clinical coding precedent. The register is open; documented real-world instances welcome.</p>
+<p class="links mt-4"><a href="/research/governance-error-register">Read the register</a> · <a href="https://doi.org/10.5281/zenodo.20601192">DOI: 10.5281/zenodo.20601192</a> · <a href="https://docs.svrnos.com/ger">Full code register (docs.svrnos.com/ger)</a></p>
+</div>
+</li>
+<li class="grid gap-4 border-t border-border py-8 first:border-t-0 md:grid-cols-12 md:gap-x-8 md:py-10">
+<div class="type-label flex flex-wrap gap-x-3 gap-y-1 md:col-span-3 md:flex-col">
+April 2026
+<span class="text-primary">Published</span>
+</div>
+<div class="md:col-span-8 md:col-start-4">
+<h2 class="type-entry"><a class="hover:text-primary" href="/research/generation-gap">The Generation Gap</a></h2>
+<p class="mt-3 text-secondary">Cross-Surface Variance in Ten Production LLM Safety Surfaces</p>
+<p class="mt-4 max-w-[42rem]">A pre-registered multi-vendor empirical study across eight threat domains. Eight production AI chatbots were tested in a single week. The paper documents three structural safety failure categories, Generation, Provenance, and Pattern, that current safety training does not address.</p>
+<p class="links mt-4"><a href="/research/generation-gap">Read the paper</a> · <a href="https://doi.org/10.17605/OSF.IO/GV25A">OSF pre-registration</a></p>
+</div>
+</li>
+<li class="grid gap-4 border-t border-border py-8 first:border-t-0 md:grid-cols-12 md:gap-x-8 md:py-10">
+<div class="type-label flex flex-wrap gap-x-3 gap-y-1 md:col-span-3 md:flex-col">
+2026
+<span class="text-secondary">In progress</span>
+</div>
+<div class="md:col-span-8 md:col-start-4">
+<h2 class="type-entry">The Neutrality Gap</h2>
+<p class="mt-3 text-secondary">Forthcoming · Sibling paper to The Generation Gap</p>
+<p class="mt-4 max-w-[42rem]">Pre-registered measurement of LLM neutrality and value drift across production vendors. Forthcoming.</p>
+</div>
+</li>
+<li class="grid gap-4 border-t border-border py-8 first:border-t-0 md:grid-cols-12 md:gap-x-8 md:py-10">
+<div class="type-label flex flex-wrap gap-x-3 gap-y-1 md:col-span-3 md:flex-col">
+2026
+<span class="text-secondary">In progress</span>
+</div>
+<div class="md:col-span-8 md:col-start-4">
+<h2 class="type-entry">The Confidence Gap</h2>
+<p class="mt-3 text-secondary">Forthcoming · Calibration and confidence behavior in production LLMs</p>
+<p class="mt-4 max-w-[42rem]">Pre-registered measurement of confidence calibration in production LLM responses. Forthcoming.</p>
+</div>
+</li>
+</ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .links a {
+    color: var(--color-primary);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .links a:hover {
+    color: var(--color-foreground);
+  }
+</style>

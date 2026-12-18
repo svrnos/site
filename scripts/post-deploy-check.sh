@@ -51,7 +51,7 @@ declare -a CHECKS=(
   "/|href=\"https://www.linkedin.com/company/svrnos\"|\"sameAs\":[\"https://www.linkedin.com/company/svrnos\"]"
   "/|\"@type\":\"WebSite\"|\"@id\":\"https://svrnos.com/#organization\""
   "/insights|>Insights</h1>"
-  "/research|<h1>"
+  "/research|>Research</h1>"
   "/research/generation-gap|The Generation Gap"
   "/insights/dont-build-us-news-for-ai-safety|US News for AI Safety|deployment gate"
   "/insights/everyone-blamed-the-ai|Everyone Blamed the AI|stopped checking"

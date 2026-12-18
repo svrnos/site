@@ -101,33 +101,26 @@ const {
     </Fragment>
   )}
 
-  <article class="max-w-6xl mx-auto px-6 pt-16 pb-12">
-    <header class="max-w-[68ch] mx-auto">
-      <nav aria-label="Breadcrumb" class="font-mono text-[11px] uppercase tracking-[0.18em] text-label-alt mb-6">
-        <a href="/" class="hover:text-heading">SVRNOS</a>
+  <article class="pb-16 md:pb-24">
+    <header class="page pt-10 pb-10 md:pt-14 md:pb-14">
+      <nav aria-label="Breadcrumb" class="type-label">
+        <a href="/" class="hover:text-primary">SVRNOS</a>
         <span class="mx-2">/</span>
-        <a href={`/${current}`} class="hover:text-heading">{current}</a>
+        <a href={`/${current}`} class="hover:text-primary">{current}</a>
         {category && (
           <>
             <span class="mx-2">/</span>
-            <span class="text-secondary">{category}</span>
+            <span>{category}</span>
           </>
         )}
       </nav>
-
-      <h1 class="font-serif text-4xl md:text-[56px] font-normal text-heading leading-[1.05] tracking-tight mb-5">
-        {title}
-      </h1>
-
-      {dek && (
-        <p class="text-xl leading-snug text-secondary italic font-light max-w-[58ch] mb-8">
-          {dek}
-        </p>
-      )}
-
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-label-alt mb-12">
+      <h1 class="type-section mt-8 max-w-[24ch] md:mt-12">{title}</h1>
+      {dek && <p class="type-lede mt-6 max-w-[42rem]">{dek}</p>}
+    </header>
+    <div class="border-t border-foreground">
+      <div class="page flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
         {datePublished && (
-          <time datetime={datePublished}>
+          <time datetime={datePublished} class="type-label">
             {new Date(datePublished).toLocaleDateString(dateLocale, {
               month: "long",
               day: "numeric",
@@ -135,19 +128,24 @@ const {
             })}
           </time>
         )}
-        {readTimeMin && <span>{readTimeMin} {readTimeLabel}</span>}
+        {readTimeMin && <span class="type-label">{readTimeMin} {readTimeLabel}</span>}
         <div class="ml-auto">
           <slot name="headerActions" />
         </div>
       </div>
-    </header>
-
-    {bareSlot ? (
-      <slot />
-    ) : (
-      <div class="prose-svrnos mx-auto">
-        <slot />
-      </div>
-    )}
+    </div>
+    <div class="border-t border-border">
+      {bareSlot ? (
+        <div class="page pt-10 md:pt-14">
+          <slot />
+        </div>
+      ) : (
+        <div class="page grid md:grid-cols-12 md:gap-x-8">
+          <div class="prose-svrnos min-w-0 pt-10 md:col-span-8 md:col-start-4 md:pt-14">
+            <slot />
+          </div>
+        </div>
+      )}
+    </div>
   </article>
 </BaseLayout>

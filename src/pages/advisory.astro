@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import RegisterLayout from "../layouts/RegisterLayout.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import portrait from "../assets/sushee-profile.jpg";
 
 const CALL = "mailto:contact@svrnos.com?subject=Advisory%20enquiry";
@@ -113,7 +113,7 @@ const notThis = [
 
 const largeRegister = "register type-row font-medium";
 ---
-<RegisterLayout
+<BaseLayout
   title="Fractional COO & Business Transformation | SVRNOS"
   description="Hands-on operational leadership for founder-led businesses. Strategy execution, process improvement, technology, AI and scalable operations."
   current="advisory"
@@ -373,4 +373,4 @@ const largeRegister = "register type-row font-medium";
       </div>
     </div>
   </section>
-</RegisterLayout>
+</BaseLayout>

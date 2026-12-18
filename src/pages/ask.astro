@@ -1,0 +1,227 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+<BaseLayout
+  title="Ask SVRNOS"
+  description="Ask the SVRNOS assistant about our research, the Governance Error Register, or our products. Or contribute an observation."
+  canonical="/ask"
+  ogDescription="Ask the SVRNOS assistant about our research, the Governance Error Register, or our products."
+  noindex
+>
+  <PageHero label="SVRNOS · Ask, observe, or contact" title="Ask the assistant">
+    <p class="type-lede mt-8 max-w-[42rem]">Ask about our research, the Governance Error Register, or our products. Observed a governance failure in the wild? Describe it — the assistant will tell you whether it fits an existing code. Or just send the team a message: type anything you want us to read.</p>
+  </PageHero>
+  <section class="border-t border-foreground pb-16 md:pb-24">
+    <div class="page grid md:grid-cols-12 md:gap-x-8">
+      <div class="pt-10 md:col-span-8 md:col-start-4 md:pt-14">
+<section class="chat">
+  <div class="messages" id="messages">
+    <div class="empty">Start a conversation. Type whatever's on your mind.</div>
+  </div>
+  <form class="compose" id="compose">
+    <textarea id="input" placeholder="Ask a question, describe a governance failure, or message the team…" autocomplete="off"></textarea>
+    <div class="compose-row">
+      <span id="hint">Chat isn't saved. Submissions and inquiries are emailed to the SVRNOS team.</span>
+      <button type="submit" id="send">Send</button>
+    </div>
+  </form>
+</section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .chat { display: flex; flex-direction: column; min-height: 420px; }
+  .messages { display: flex; flex-direction: column; gap: 2rem; padding-bottom: 2rem; }
+  .msg { display: flex; flex-direction: column; gap: 0.5rem; border-top: 1px solid var(--color-border); padding-top: 1rem; }
+  .msg-label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-secondary); }
+  .msg-user .msg-label { color: var(--color-primary); }
+  .msg-body { font-size: 1.125rem; line-height: 1.62; }
+  .msg-body p { margin: 0 0 0.75rem; }
+  .msg-body p:last-child { margin-bottom: 0; }
+  .msg-body strong { font-weight: 600; }
+  .msg-body a { color: var(--color-primary); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .msg-body a:hover { color: var(--color-foreground); }
+  .msg-body code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-muted); padding: 0 0.3em; }
+  .msg-body ul, .msg-body ol { margin: 0 0 0.75rem; padding-left: 1.4rem; }
+  .msg-body ul { list-style: square; }
+  .msg-body ol { list-style: decimal; }
+  .msg-body li { margin-bottom: 0.25rem; }
+  .msg-body blockquote { border-left: 2px solid var(--color-foreground); margin: 0 0 0.75rem; padding-left: 1rem; color: var(--color-secondary); }
+  .thinking { font-family: var(--font-mono); font-size: 0.875rem; color: var(--color-secondary); }
+  .thinking::after { content: '...'; display: inline-block; animation: dots 1.4s infinite; }
+  @keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60%, 100% { content: '...'; } }
+  .compose { border-top: 1px solid var(--color-foreground); padding-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .compose textarea { width: 100%; min-height: 6rem; padding: 0.875rem 1rem; border: 1px solid var(--color-border); background: transparent; color: var(--color-foreground); font: inherit; font-size: 1rem; line-height: 1.5; resize: vertical; outline: none; }
+  .compose textarea:focus { border-color: var(--color-foreground); }
+  .compose textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+  .compose-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.875rem; color: var(--color-secondary); }
+  .compose button { font-size: 1rem; font-weight: 600; padding: 0.875rem 1.5rem; background: var(--color-primary); color: var(--color-primary-foreground); transition: background-color 120ms linear; }
+  .compose button:hover:not(:disabled) { background: var(--color-foreground); }
+  .compose button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .empty { padding: 2.5rem 0; color: var(--color-secondary); }
+  .error { padding: 0.75rem 1rem; border: 1px solid var(--color-primary); color: var(--color-primary); font-size: 0.875rem; }
+</style>
+
+<script is:inline>
+(() => {
+  const messagesEl = document.getElementById('messages');
+  const form = document.getElementById('compose');
+  const input = document.getElementById('input');
+  const sendBtn = document.getElementById('send');
+  const hintEl = document.getElementById('hint');
+
+  const history = [];
+  let thinkingEl = null;
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Minimal markdown: headings → bold, **bold**, `code`, [text](url), paragraphs, > blockquote, lists.
+  function renderMarkdown(text) {
+    const escaped = escapeHtml(text);
+    const lines = escaped.split('\n');
+    const out = [];
+    let listType = null;
+    let para = [];
+
+    const flushPara = () => {
+      if (para.length) {
+        out.push('<p>' + inline(para.join(' ')) + '</p>');
+        para = [];
+      }
+    };
+    const flushList = () => {
+      if (listType) { out.push('</' + listType + '>'); listType = null; }
+    };
+
+    function inline(s) {
+      return s
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    }
+
+    for (const raw of lines) {
+      const line = raw.trimEnd();
+      if (!line.trim()) { flushPara(); flushList(); continue; }
+      if (/^#{1,6}\s/.test(line)) { flushPara(); flushList(); out.push('<p><strong>' + inline(line.replace(/^#+\s+/, '')) + '</strong></p>'); continue; }
+      if (/^>\s/.test(line)) { flushPara(); flushList(); out.push('<blockquote>' + inline(line.replace(/^>\s+/, '')) + '</blockquote>'); continue; }
+      const ul = line.match(/^[-*]\s+(.*)/);
+      const ol = line.match(/^\d+\.\s+(.*)/);
+      if (ul) { flushPara(); if (listType !== 'ul') { flushList(); out.push('<ul>'); listType = 'ul'; } out.push('<li>' + inline(ul[1]) + '</li>'); continue; }
+      if (ol) { flushPara(); if (listType !== 'ol') { flushList(); out.push('<ol>'); listType = 'ol'; } out.push('<li>' + inline(ol[1]) + '</li>'); continue; }
+      flushList();
+      para.push(line);
+    }
+    flushPara(); flushList();
+    return out.join('');
+  }
+
+  function appendMessage(role, body) {
+    const empty = messagesEl.querySelector('.empty');
+    if (empty) empty.remove();
+    const wrap = document.createElement('div');
+    wrap.className = 'msg msg-' + role;
+    const label = document.createElement('div');
+    label.className = 'msg-label';
+    label.textContent = role === 'user' ? 'You' : 'SVRNOS';
+    const content = document.createElement('div');
+    content.className = 'msg-body';
+    if (role === 'user') {
+      content.textContent = body;
+    } else {
+      content.innerHTML = renderMarkdown(body);
+    }
+    wrap.appendChild(label);
+    wrap.appendChild(content);
+    messagesEl.appendChild(wrap);
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    return wrap;
+  }
+
+  function showThinking() {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg msg-assistant';
+    wrap.innerHTML = '<div class="msg-label">SVRNOS</div><div class="thinking">thinking</div>';
+    messagesEl.appendChild(wrap);
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    thinkingEl = wrap;
+  }
+
+  function clearThinking() {
+    if (thinkingEl) { thinkingEl.remove(); thinkingEl = null; }
+  }
+
+  function showError(msg) {
+    clearThinking();
+    const err = document.createElement('div');
+    err.className = 'error';
+    err.textContent = msg;
+    messagesEl.appendChild(err);
+    err.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+
+  async function send(text) {
+    history.push({ role: 'user', content: text });
+    appendMessage('user', text);
+    showThinking();
+    sendBtn.disabled = true;
+    input.disabled = true;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ messages: history, product: 'svrnos' }),
+      });
+
+      if (res.status === 429) {
+        const data = await res.json().catch(() => ({}));
+        showError('Slow down — too many requests. Try again in ' + (data.retry_after_sec ?? 60) + 's.');
+        history.pop();
+        return;
+      }
+      if (!res.ok) {
+        showError('Something went wrong. Please try again, or email contact@svrnos.com.');
+        history.pop();
+        return;
+      }
+
+      const data = await res.json();
+      clearThinking();
+      const reply = data.message ?? '';
+      history.push({ role: 'assistant', content: reply });
+      appendMessage('assistant', reply);
+    } catch (e) {
+      showError('Network error. Please try again.');
+      history.pop();
+    } finally {
+      sendBtn.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    send(text);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  input.focus();
+})();
+</script>

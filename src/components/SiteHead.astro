@@ -17,6 +17,8 @@ interface ScholarCitation {
 export interface Props {
   title: string;
   description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   canonical?: string;
   ogImage?: string;
   ogImageAlt?: string;
@@ -39,6 +41,8 @@ export interface Props {
 const {
   title,
   description = "SVRNOS — Sovereign operating systems for AI governance.",
+  ogTitle = title,
+  ogDescription = description,
   canonical,
   ogImage,
   ogImageAlt,
@@ -96,8 +100,8 @@ const resolvedAlternates = alternates?.map((a) => ({
   </>
 )}
 <meta property="og:site_name" content="SVRNOS" />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:type" content={ogType} />
 {ogImage && <meta property="og:image" content={ogImage} />}
@@ -109,8 +113,8 @@ const resolvedAlternates = alternates?.map((a) => ({
   <meta property="article:author" content={articleAuthor} />
 )}
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={ogDescription} />
 {ogImage && <meta name="twitter:image" content={ogImage} />}
 {ogImage && ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

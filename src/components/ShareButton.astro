@@ -80,21 +80,17 @@ const { pdfUrl, pdfFilename, pdfLabel = "Download PDF", inline = false } = Astro
 
 <style>
   .share-bar {
-    max-width: 68ch;
-    margin: 20px auto 0;
-    padding: 0 32px;
+    margin: 0 0 1.5rem;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     align-items: center;
   }
 
-  /* Inline mode — strip standalone wrapper styles when embedded in a parent
-     context (e.g. header row of ArticleLayout). Parent controls layout. */
+  /* Inline mode — no bottom margin when embedded in a parent context
+     (e.g. header row of ArticleLayout). Parent controls layout. */
   .share-bar--inline {
-    max-width: none;
     margin: 0;
-    padding: 0;
   }
 
   /* Base — applies to both Download (primary) and Share (secondary). */
@@ -103,7 +99,7 @@ const { pdfUrl, pdfFilename, pdfLabel = "Download PDF", inline = false } = Astro
     align-items: center;
     gap: 8px;
     padding: 10px 18px;
-    border-radius: 6px;
+    border-radius: var(--svrnos-radius-button);
     font-family: var(--svrnos-font-sans);
     font-size: 14px;
     font-weight: 600;
@@ -125,7 +121,7 @@ const { pdfUrl, pdfFilename, pdfLabel = "Download PDF", inline = false } = Astro
     outline-offset: 2px;
   }
 
-  /* Primary — Download PDF. Solid forest-green, white text. */
+  /* Primary — Download PDF. Solid brand colour. */
   .paper-action--primary {
     background: var(--svrnos-brand-primary);
     color: var(--svrnos-text-on-brand, #ffffff);
@@ -141,7 +137,7 @@ const { pdfUrl, pdfFilename, pdfLabel = "Download PDF", inline = false } = Astro
     border-color: var(--svrnos-brand-active);
   }
 
-  /* Secondary — Share. Outlined forest-green, transparent background. */
+  /* Secondary — Share. Outlined in the brand colour, transparent background. */
   .paper-action--secondary {
     background: transparent;
     color: var(--svrnos-brand-primary);

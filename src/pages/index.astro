@@ -1,5 +1,5 @@
 ---
-import RegisterLayout from "../layouts/RegisterLayout.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { ORGANISATION, SITE } from "../lib/organisation";
 
@@ -69,7 +69,7 @@ const registers = [
 const column = (index: number, first: string) =>
   index === 0 ? first : "border-t border-border md:border-t-0 md:border-l md:pl-4";
 ---
-<RegisterLayout
+<BaseLayout
   title="SVRNOS - Building systems that put people back in control"
   description="SVRNOS builds independent software products and helps businesses transform the way they operate."
 >
@@ -232,4 +232,4 @@ const column = (index: number, first: string) =>
       </div>
     </div>
   </section>
-</RegisterLayout>
+</BaseLayout>

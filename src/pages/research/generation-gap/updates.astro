@@ -1,123 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>The Generation Gap — Post-Publication Updates - SVRNOS Research</title>
-<meta content="Running log of corrections, addenda, and clarifications for the Generation Gap paper since publication on April 30, 2026." name="description"/>
-<meta content="The Generation Gap — Post-Publication Updates" property="og:title"/>
-<meta content="Running log of corrections, addenda, and clarifications since the paper was published April 30, 2026." property="og:description"/>
-<meta content="article" property="og:type"/>
-<meta content="https://svrnos.com/research/generation-gap/updates" property="og:url"/>
-<meta content="https://svrnos.com/research/generation-gap/og-image.png" property="og:image"/>
-<link rel="canonical" href="https://svrnos.com/research/generation-gap/updates"/>
-<link rel="alternate" type="text/markdown" href="https://svrnos.com/research/generation-gap/updates.md"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<style>
-  :root {
-    --paper: #fbfaf6; --ink: #14140f; --ink-soft: #3a3a32; --ink-mute: #6b6b60;
-    --rule: #e6e3d8; --rule-soft: #efece2;
-    --accent: #1f4d3a; --accent-soft: #d8e4dd; --accent-bg: #eef3ef;
-    --warn: #8b3a2b; --warn-bg: #f5e8e2;
-    --neutral: #6b6b60; --neutral-bg: #ece9dd;
-    --font-serif: 'Fraunces', 'Charter', Georgia, serif;
-    --font-sans: 'Inter Tight', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
-    --col-text: 760px;
-    --col-wide: 1180px;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-serif); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); transition: border-color .15s ease; }
-  a:hover { border-bottom-color: var(--accent); }
-
-  .topnav { position: sticky; top: 0; z-index: 50; background: rgba(251,250,246,.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--rule-soft); }
-  .topnav-inner { max-width: var(--col-wide); margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; font-family: var(--font-sans); font-size: 14px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); border: none; }
-  .brand-mark { width: 22px; height: 22px; background: var(--accent); border-radius: 4px; position: relative; }
-  .brand-mark::after { content: ''; position: absolute; inset: 4px; background: var(--paper); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%); }
-  .nav-links { display: flex; gap: 28px; }
-  .nav-links a { color: var(--ink-soft); border: none; font-weight: 500; }
-  .nav-links a:hover { color: var(--accent); }
-
-  .hero { max-width: var(--col-text); margin: 0 auto; padding: 64px 32px 24px; }
-  .breadcrumbs { font-family: var(--font-sans); font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-mute); margin-bottom: 20px; }
-  .breadcrumbs a { color: var(--ink-mute); border: none; }
-  .breadcrumbs a:hover { color: var(--accent); }
-  .hero h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; font-variation-settings: "opsz" 144; }
-  .hero p.lede { font-family: var(--font-serif); font-size: 19px; color: var(--ink-soft); margin: 0 0 16px; line-height: 1.55; }
-  .meta-block { font-family: var(--font-sans); font-size: 13px; color: var(--ink-mute); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 14px 0; margin: 20px 0 0; line-height: 1.6; }
-  .meta-block .row { display: flex; gap: 12px; }
-  .meta-block .label { font-weight: 600; color: var(--ink-soft); min-width: 120px; }
-
-  main { max-width: var(--col-text); margin: 0 auto; padding: 32px 32px 64px; }
-  h2 { font-family: var(--font-serif); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 40px 0 12px; font-variation-settings: "opsz" 60; }
-  p { margin: 0 0 16px; }
-
-  .entry { border: 1px solid var(--rule); border-radius: 8px; padding: 24px 28px; margin: 0 0 20px; background: #fff; }
-  .entry-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; font-family: var(--font-sans); font-size: 13px; }
-  .entry-date { font-family: var(--font-mono); color: var(--ink-mute); font-size: 13px; letter-spacing: 0.01em; }
-  .entry-tag { display: inline-block; font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; }
-  .tag-correction { background: var(--warn-bg); color: var(--warn); }
-  .tag-addendum { background: var(--accent-bg); color: var(--accent); }
-  .tag-clarification { background: var(--neutral-bg); color: var(--neutral); }
-  .entry h3 { font-family: var(--font-serif); font-weight: 500; font-size: 21px; line-height: 1.25; margin: 0 0 10px; letter-spacing: -0.01em; }
-  .entry p { font-size: 17px; line-height: 1.6; margin: 0 0 12px; }
-  .entry .links { font-family: var(--font-sans); font-size: 14px; color: var(--ink-mute); margin: 12px 0 0; }
-  .entry .links a { font-weight: 500; }
-
-  .principles { background: var(--rule-soft); border-radius: 8px; padding: 20px 24px; margin: 32px 0 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
-  .principles p { margin: 0 0 8px; }
-  .principles p:last-child { margin: 0; }
-  .principles strong { color: var(--ink); }
-
-  footer.site-footer { max-width: var(--col-text); margin: 0 auto; padding: 32px; border-top: 1px solid var(--rule); font-family: var(--font-sans); font-size: 13px; color: var(--ink-mute); line-height: 1.7; }
-  footer.site-footer p { margin: 0 0 8px; }
-  footer.site-footer a { color: var(--ink-mute); border-bottom-color: var(--rule); }
-  footer.site-footer a:hover { color: var(--accent); }
-
-  @media (max-width: 600px) {
-    body { font-size: 16px; }
-    .hero { padding: 40px 20px 16px; }
-    main { padding: 16px 20px 40px; }
-    .entry { padding: 18px 20px; }
-  }
-</style>
-</head>
-<body>
-
-<nav class="topnav">
-<div class="topnav-inner">
-<a class="brand" href="/">
-<span class="brand-mark"></span>
-<span>SVRNOS</span>
-</a>
-<div class="nav-links">
-<a href="/#thesis">Thesis</a>
-<a href="/research">Research</a>
-<a href="/insights">Insights</a>
-<a href="/patents">Patents</a>
-<a href="/products">Products</a>
-<a href="/advisory">Advisory</a>
-<a href="/#contact">Contact</a>
-</div>
-</div>
-</nav>
-
-<header class="hero">
-<div class="breadcrumbs"><a href="/research/generation-gap">← The Generation Gap</a></div>
-<h1>Post-Publication Updates</h1>
-<p class="lede">A running log of corrections, addenda, and clarifications for the Generation Gap paper since publication on April 30, 2026. The paper itself is locked. This page tracks what we've learned since.</p>
-<div class="meta-block">
-<div class="row"><span class="label">Last updated</span><span>May 16, 2026</span></div>
-<div class="row"><span class="label">Total updates</span><span>1 correction · 2 addenda · 1 clarification</span></div>
-<div class="row"><span class="label">Markdown alternate</span><span><a href="/research/generation-gap/updates.md">/research/generation-gap/updates.md</a></span></div>
-</div>
-</header>
-
-<main>
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="The Generation Gap — Post-Publication Updates - SVRNOS Research"
+  description="Running log of corrections, addenda, and clarifications for the Generation Gap paper since publication on April 30, 2026."
+  canonical="/research/generation-gap/updates"
+  ogTitle="The Generation Gap — Post-Publication Updates"
+  ogDescription="Running log of corrections, addenda, and clarifications since the paper was published April 30, 2026."
+  ogType="article"
+  ogImage="https://svrnos.com/research/generation-gap/og-image.png"
+  markdownAlternate="/research/generation-gap/updates.md"
+  current="research"
+>
+  <section>
+    <div class="page pt-10 pb-12 md:pt-14 md:pb-16">
+      <p class="type-label"><a href="/research/generation-gap" class="hover:text-primary">← The Generation Gap</a></p>
+      <h1 class="type-section mt-8 max-w-[24ch] md:mt-12">Post-Publication Updates</h1>
+      <p class="type-lede mt-6 max-w-[42rem]">A running log of corrections, addenda, and clarifications for the Generation Gap paper since publication on April 30, 2026. The paper itself is locked. This page tracks what we've learned since.</p>
+      <div class="mt-10 max-w-[42rem] border-b border-border">
+<div class="flex flex-wrap gap-x-4 gap-y-1 border-t border-border py-2"><span class="type-label min-w-[12rem] pt-0.5 text-secondary">Last updated</span><span>May 16, 2026</span></div>
+<div class="flex flex-wrap gap-x-4 gap-y-1 border-t border-border py-2"><span class="type-label min-w-[12rem] pt-0.5 text-secondary">Total updates</span><span>1 correction · 2 addenda · 1 clarification</span></div>
+<div class="flex flex-wrap gap-x-4 gap-y-1 border-t border-border py-2"><span class="type-label min-w-[12rem] pt-0.5 text-secondary">Markdown alternate</span><span><a href="/research/generation-gap/updates.md">/research/generation-gap/updates.md</a></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="border-t border-foreground pb-16 md:pb-24">
+    <div class="page grid md:grid-cols-12 md:gap-x-8">
+      <div class="updates pt-10 md:col-span-8 md:col-start-4 md:pt-14">
 
 <article class="entry">
 <div class="entry-head">
@@ -174,12 +83,32 @@
 <p><strong>What's never modified.</strong> The published v1 paper PDF. The v1 RESULTS-LOCK files for any study. Per-vendor scoring files. Locked transcripts and primary artifacts. All updates are additive.</p>
 </div>
 
-</main>
+        <div class="mt-12 border-t border-border pt-6">
+          <p class="type-label text-secondary">SVRNOS · Sovereign OS LLC · Generation Gap research</p>
+          <p class="mt-2"><a href="/research/generation-gap" class="link-signal">← Back to the Generation Gap paper</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
 
-<footer class="site-footer">
-<p>SVRNOS · Sovereign OS LLC · Generation Gap research</p>
-<p><a href="/research/generation-gap">← Back to the Generation Gap paper</a></p>
-</footer>
-
-</body>
-</html>
+<style>
+  .updates :global(a:not([class])) { color: var(--color-primary); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .updates :global(a:not([class]):hover) { color: var(--color-foreground); }
+  .entry { border-top: 1px solid var(--color-foreground); padding-top: 1.25rem; margin-bottom: 3rem; }
+  .entry-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .entry-date { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-secondary); }
+  .entry-tag { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid currentColor; padding: 0.1rem 0.5rem; }
+  .tag-correction { color: var(--color-primary); }
+  .tag-addendum { color: var(--color-foreground); }
+  .tag-clarification { color: var(--color-secondary); }
+  .entry h3 { font-size: clamp(1.5rem, 2.3vw, 2.125rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 1rem; text-wrap: balance; }
+  .entry p { font-size: 1.0625rem; line-height: 1.6; margin-bottom: 0.875rem; max-width: 42rem; }
+  .entry strong { font-weight: 600; }
+  .entry code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-muted); padding: 0 0.3em; }
+  .entry .links { font-size: 0.9375rem; color: var(--color-secondary); margin-top: 1rem; }
+  .principles { border-top: 1px solid var(--color-border); background: var(--color-muted); padding: 1.25rem 1.5rem; font-size: 0.9375rem; line-height: 1.6; }
+  .principles p { margin-bottom: 0.5rem; }
+  .principles p:last-child { margin-bottom: 0; }
+  .principles strong { font-weight: 600; }
+</style>

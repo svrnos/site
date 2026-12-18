@@ -1,149 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Request Access — SVRNOS™</title>
-<meta name="description" content="Request access to SVRNOS products: Sango Guard (runtime AI safety), Sango Guard Edge (self-hosted), SIM95 (behavioral identity assessment), and research preview programs.">
-
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --bg:#F5F5F3;
-  --text:#111111;
-  --muted:#6B6B6B;
-  --accent:#2F5D50;
-  --line:#E2E2E2;
-}
-*{ box-sizing:border-box; }
-body{
-  margin:0;
-  font-family:'Inter',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-.wrap{
-  max-width:720px;
-  margin:0 auto;
-  padding:100px 24px;
-}
-h1{
-  font-size:42px;
-  font-weight:600;
-  margin:0 0 16px 0;
-}
-p{
-  color:var(--muted);
-  line-height:1.6;
-  margin:0 0 14px 0;
-}
-.products{
-  margin-top:28px;
-  border-top:1px solid var(--line);
-  padding-top:22px;
-}
-.products h2{
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:1.5px;
-  color:var(--muted);
-  margin:0 0 14px 0;
-  font-weight:500;
-}
-.prod{
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
-}
-.prod:last-child{ border-bottom:none; }
-.prod-name{
-  font-size:15px;
-  font-weight:600;
-  color:var(--text);
-  margin:0 0 4px 0;
-}
-.prod-desc{
-  font-size:14px;
-  color:var(--muted);
-  line-height:1.55;
-  margin:0;
-}
-.prod-desc a{ color:var(--accent); text-decoration:none; }
-.prod-desc a:hover{ text-decoration:underline; }
-.card{
-  margin-top:34px;
-  border:1px solid var(--line);
-  background:#fff;
-  padding:22px;
-}
-label{
-  display:block;
-  margin-top:14px;
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  color:var(--muted);
-}
-input, textarea, select{
-  width:100%;
-  padding:14px;
-  margin:8px 0 0 0;
-  border:1px solid var(--line);
-  background:white;
-  font-family:'Inter',sans-serif;
-  font-size:14px;
-}
-.actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:18px;
-}
-button, a.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:12px 20px;
-  background:var(--accent);
-  color:white;
-  border:none;
-  font-size:14px;
-  cursor:pointer;
-  text-decoration:none;
-}
-a.btn.secondary{
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--line);
-}
-button:hover, a.btn:hover{ opacity:0.92; }
-.small{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:12px;
-}
-.footer-link{
-  margin-top:60px;
-  font-size:12px;
-  color:var(--muted);
-}
-.footer-link a{
-  color:var(--muted);
-  text-decoration:none;
-}
-.footer-link a:hover{ color:var(--text); }
-</style>
-<script defer src="/_vercel/insights/script.js"></script>
-</head>
-
-<body>
-<div class="wrap">
-  <h1>Request Access</h1>
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Request Access — SVRNOS™"
+  description="Request access to SVRNOS products: Sango Guard (runtime AI safety), Sango Guard Edge (self-hosted), SIM95 (behavioral identity assessment), and research preview programs."
+  canonical="/access"
+  showNav={false}
+  showFooter={false}
+>
+  <div class="page grid pt-14 pb-16 md:grid-cols-12 md:gap-x-8 md:pt-24 md:pb-24">
+    <div class="form-page md:col-span-8 md:col-start-3">
+      <h1 class="type-section">Request Access</h1>
   <p>SVRNOS ships governance infrastructure for AI systems under sustained pressure. Access is granted selectively — by product, by deployment context, by the question you are trying to answer.</p>
 
   <div class="products">
-    <h2>What you can request</h2>
+    <h2 class="type-label">What you can request</h2>
 
     <div class="prod">
       <p class="prod-name">Sango Guard — Real-Time</p>
@@ -166,7 +37,7 @@ button:hover, a.btn:hover{ opacity:0.92; }
     </div>
   </div>
 
-  <div class="card">
+  <div class="form-card">
     <label for="interest">Interested In</label>
     <select id="interest">
       <option value="Sango Guard — Real-Time">Sango Guard — Real-Time (hosted)</option>
@@ -201,9 +72,11 @@ button:hover, a.btn:hover{ opacity:0.92; }
   <div class="footer-link">
     <a href="/">← Back to SVRNOS</a>
   </div>
-</div>
+    </div>
+  </div>
+</BaseLayout>
 
-<script>
+<script is:inline>
 (function () {
   const btn = document.getElementById("submitBtn");
   const status = document.getElementById("status");
@@ -220,7 +93,7 @@ button:hover, a.btn:hover{ opacity:0.92; }
 
   function setStatus(text, tone) {
     status.textContent = text;
-    status.style.color = tone === "error" ? "#a14a3a" : tone === "ok" ? "#2F5D50" : "";
+    status.style.color = tone === "error" ? "var(--color-primary)" : tone === "ok" ? "var(--color-foreground)" : "";
   }
 
   btn.addEventListener("click", async () => {
@@ -271,5 +144,3 @@ button:hover, a.btn:hover{ opacity:0.92; }
   });
 })();
 </script>
-</body>
-</html>
