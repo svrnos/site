@@ -1,9 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { ORGANISATION, SITE } from "../lib/organisation";
 import portrait from "../assets/sushee-profile.jpg";
 
 const CALL = "mailto:contact@svrnos.com?subject=Advisory%20enquiry";
+const TITLE = "Fractional COO & Business Transformation";
+const DESCRIPTION =
+  "Hands-on operational leadership for founder-led businesses. Strategy execution, process improvement, technology, AI and scalable operations.";
 
 const symptoms = [
   "Too many decisions still require your involvement.",
@@ -114,10 +119,25 @@ const notThis = [
 const largeRegister = "register type-row font-medium";
 ---
 <BaseLayout
-  title="Fractional COO & Business Transformation | SVRNOS"
-  description="Hands-on operational leadership for founder-led businesses. Strategy execution, process improvement, technology, AI and scalable operations."
+  title={`${TITLE} | SVRNOS`}
+  description={DESCRIPTION}
   current="advisory"
 >
+  <Fragment slot="head">
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${SITE}/advisory#service`,
+        name: TITLE,
+        serviceType: TITLE,
+        description: DESCRIPTION,
+        url: `${SITE}/advisory`,
+        provider: ORGANISATION,
+      }}
+    />
+  </Fragment>
+
   <section>
     <div class="page pt-10 pb-12 md:pt-14 md:pb-20">
       <p class="type-label">SVRNOS · Fractional COO &amp; Business Transformation</p>

@@ -3,6 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { ORGANISATION, SITE } from "../lib/organisation";
 
+const DESCRIPTION =
+  "SVRNOS builds independent software products and helps businesses transform the way they operate.";
+
 const work = [
   {
     label: "Digital fire-safety register · Independent product",
@@ -71,14 +74,14 @@ const column = (index: number, first: string) =>
 ---
 <BaseLayout
   title="SVRNOS - Building systems that put people back in control"
-  description="SVRNOS builds independent software products and helps businesses transform the way they operate."
+  description={DESCRIPTION}
 >
   <Fragment slot="head">
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@graph": [
-          ORGANISATION,
+          { ...ORGANISATION, description: DESCRIPTION },
           {
             "@type": "WebSite",
             "@id": `${SITE}/#website`,
