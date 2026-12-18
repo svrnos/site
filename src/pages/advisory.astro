@@ -1,0 +1,325 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const CALL = "mailto:contact@svrnos.com?subject=Advisory%20enquiry";
+
+const symptoms = [
+  "Too many decisions still require your involvement.",
+  "Your team is busy, but you struggle to see what's actually getting done.",
+  "Projects are started faster than they are completed.",
+  "Important information lives in spreadsheets, emails and disconnected applications.",
+  "Your technology no longer supports the way your business operates.",
+  "Responsibilities are unclear, and accountability is inconsistent.",
+  "You keep hiring people to compensate for inefficient processes.",
+  "You have a clear vision for your business, but no reliable mechanism for executing it.",
+];
+
+const areas = [
+  { title: "Strategy & Execution", text: "Turn business objectives into concrete initiatives, milestones, responsibilities and measurable outcomes." },
+  { title: "Process & Operations", text: "Identify operational bottlenecks, eliminate unnecessary complexity and establish repeatable workflows." },
+  { title: "Commercial Operations", text: "Improve the visibility, structure and efficiency of your sales pipeline, pricing, proposals and customer follow-ups." },
+  { title: "Technology & AI", text: "Assess your existing technology, automate manual workflows and build custom software where existing solutions fall short." },
+  { title: "People & Organisation", text: "Clarify responsibilities, identify capability gaps, improve hiring decisions and develop autonomous teams." },
+  { title: "Performance & Governance", text: "Establish meaningful KPIs, reporting, quality controls and accountability mechanisms." },
+];
+
+const phases = [
+  {
+    number: "01",
+    title: "Understand",
+    subtitle: "Business diagnosis",
+    paragraphs: [
+      "I learn how your business actually operates — not how it's supposed to operate.",
+      "I work with your team, review existing processes, analyse your data, assess your technology and identify the underlying causes of operational friction.",
+      "The outcome is a prioritised transformation roadmap based on business impact, not a generic list of recommendations.",
+    ],
+  },
+  {
+    number: "02",
+    title: "Execute",
+    subtitle: "Operational transformation",
+    paragraphs: [
+      "I take ownership of agreed initiatives and drive them through execution.",
+      "This may involve redesigning processes, building software, establishing SOPs, introducing performance metrics, recruiting talent or restructuring how teams work together.",
+      "Progress is measured against agreed milestones and outcomes.",
+    ],
+  },
+  {
+    number: "03",
+    title: "Transfer",
+    subtitle: "Operational independence",
+    paragraphs: [
+      "I transfer knowledge, ownership and responsibilities to your internal team.",
+      "If the business requires a permanent operational leader, I can help define the role, participate in the recruitment process and prepare the new hire to take over an operation that works.",
+    ],
+  },
+];
+
+const engagement = [
+  "Mapping commercial workflows and operational requirements.",
+  "Designing and developing an integrated CRM.",
+  "Building a pricing engine for complex, customised proposals.",
+  "Centralising opportunities, tenders and customer follow-ups.",
+  "Establishing commercial performance dashboards.",
+  "Organising development priorities and project delivery.",
+  "Training users and transferring operational ownership.",
+];
+
+const background = [
+  "Executive MBA from HEC Paris.",
+  "PMP-certified project management professional.",
+  "International experience in financial services and technology.",
+  "Founder and operator of an online education business.",
+  "Independent software product development.",
+  "Hands-on experience delivering technology-enabled business transformation.",
+];
+
+const idealClient = [
+  "An established business with paying customers.",
+  "A small or growing team.",
+  "A founder who is increasingly becoming an operational bottleneck.",
+  "The ambition to grow without sacrificing control.",
+  "The willingness to implement change, not simply discuss it.",
+];
+
+const notThis = [
+  "Business coaching.",
+  "A software development agency.",
+  "Staff augmentation.",
+  "A generic management consulting engagement.",
+  "A strategy presentation followed by a handover of recommendations.",
+];
+
+const sectionTitle = "font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight";
+const button = "inline-flex h-11 items-center px-7 rounded-button text-sm font-medium text-on-brand bg-brand hover:bg-brand-hover transition-colors";
+---
+<BaseLayout
+  title="Fractional COO & Business Transformation | SVRNOS"
+  description="Hands-on operational leadership for founder-led businesses. Strategy execution, process improvement, technology, AI and scalable operations."
+  current="advisory"
+>
+  <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
+    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-7">
+      SVRNOS · Fractional COO &amp; Business Transformation
+    </p>
+    <h1 class="font-serif text-4xl md:text-[72px] font-normal text-heading leading-[1.05] tracking-tight max-w-[18ch] mb-9">
+      You have the vision. <em class="block text-brand">I build the operation that delivers it.</em>
+    </h1>
+    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] mb-5 font-light">
+      Growing a business and building an organisation capable of supporting that growth are two different challenges.
+    </p>
+    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] mb-5 font-light">
+      I work inside founder-led businesses to identify what's holding them back, build the systems they need, and turn strategic ambitions into operational reality.
+    </p>
+    <p class="text-lg leading-[1.7] text-heading max-w-[60ch] mb-10">
+      I don't just recommend what should change. I make it happen.
+    </p>
+    <a href={CALL} class={button}>Book an introductory call</a>
+    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-label-alt mt-8 max-w-[70ch] leading-relaxed">
+      Executive MBA, HEC Paris · PMP Certified · International corporate and entrepreneurial experience
+    </p>
+  </section>
+
+  <section class="border-t border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-12 md:gap-16">
+      <div>
+        <h2 class={`${sectionTitle} mb-8`}>Has your business outgrown the way it operates?</h2>
+        <p class="text-secondary leading-relaxed mb-4">Revenue is growing. Your team is expanding. Opportunities are multiplying.</p>
+        <p class="text-secondary leading-relaxed">But the organisation behind the business hasn't kept up.</p>
+      </div>
+      <div>
+        <ul class="border-t border-border-soft">
+          {symptoms.map((s) => (
+            <li class="py-4 border-b border-border-soft text-body leading-relaxed">{s}</li>
+          ))}
+        </ul>
+        <p class="text-secondary leading-relaxed mt-10 mb-3">You may not need more people, more software or more meetings.</p>
+        <p class="font-serif text-2xl md:text-3xl text-heading leading-snug">You may simply need a better operating system for your business.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-12 md:gap-16">
+      <h2 class={sectionTitle}>An operator inside your business.</h2>
+      <div>
+        <p class="text-lg leading-[1.7] text-secondary mb-5">
+          I combine strategic thinking, project management, technology and hands-on execution to help businesses move from founder-dependent operations to structured, scalable organisations.
+        </p>
+        <p class="text-lg leading-[1.7] text-secondary mb-5">
+          I work directly with founders, leadership teams and the people responsible for doing the work.
+        </p>
+        <p class="text-lg leading-[1.7] text-secondary mb-5">
+          They bring the industry knowledge. I bring the ability to analyse, structure, build and execute.
+        </p>
+        <p class="text-lg leading-[1.7] text-heading">
+          I don't need to know your industry better than you do. I need to understand it well enough to help you operate more effectively.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <h2 class={`${sectionTitle} mb-12`}>Areas of intervention</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px rounded-card overflow-hidden border border-border-soft bg-border-soft">
+        {areas.map((a) => (
+          <article class="bg-card p-8 md:p-10">
+            <h3 class="font-serif text-2xl font-normal text-heading mb-3">{a.title}</h3>
+            <p class="text-secondary leading-relaxed">{a.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <h2 class={`${sectionTitle} mb-16`}>From diagnosis to independence.</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3">
+        {phases.map((p) => (
+          <li class="relative border-l md:border-l-0 md:border-t border-border pl-8 md:pl-0 md:pr-10 pb-12 md:pb-0 md:pt-10 last:pb-0">
+            <span class="absolute -left-[5px] top-0 md:left-0 md:-top-[5px] w-[9px] h-[9px] rounded-full bg-brand"></span>
+            <p class="font-mono text-xs tracking-[0.18em] text-brand mb-4">{p.number}</p>
+            <h3 class="font-serif text-3xl font-normal text-heading mb-1">{p.title}</h3>
+            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-label-alt mb-6">{p.subtitle}</p>
+            {p.paragraphs.map((t) => (
+              <p class="text-secondary leading-relaxed mb-4 last:mb-0">{t}</p>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-brand">
+    <div class="max-w-4xl mx-auto px-6 py-28 text-center">
+      <h2 class="font-serif text-4xl md:text-6xl font-normal text-on-brand leading-[1.08] tracking-tight mb-10">
+        My goal is to make myself redundant.
+      </h2>
+      <p class="text-lg leading-[1.7] text-on-brand/85 mb-2">I don't measure success by how long a client needs me.</p>
+      <p class="text-lg leading-[1.7] text-on-brand/85 mb-8">I measure it by how effectively the business operates once I'm gone.</p>
+      <p class="text-lg leading-[1.7] text-on-brand max-w-[52ch] mx-auto">
+        The systems belong to you. The knowledge stays with your team. The business moves forward without dependency on an external consultant.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-5">Case study</p>
+      <h2 class={`${sectionTitle} max-w-[24ch] mb-5`}>From fragmented operations to an integrated commercial system.</h2>
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-label-alt mb-14">
+        Professional services company · France · Three-month engagement
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+        <div>
+          <p class="text-secondary leading-relaxed mb-4">
+            A specialist services company had an established customer base, a growing team and an existing internal software platform. However, its commercial operations were spread across disconnected tools, manual processes and individual knowledge.
+          </p>
+          <p class="text-secondary leading-relaxed mb-10">
+            Rather than introduce another standalone application, I worked with the team to understand how the business operated and identify the missing capabilities.
+          </p>
+          <p class="font-serif text-2xl text-heading leading-snug border-l-2 border-brand pl-6 mb-10">
+            The result: an integrated commercial management system built around the company's actual operations and deployed within the three-month engagement.
+          </p>
+          <p class="text-secondary leading-relaxed mb-6">
+            The project also revealed an unmet opportunity in the company's industry, which subsequently led to the development of Boîte Rouge as an independent software product.
+          </p>
+          <a href="https://boiterouge.fr" class="font-mono text-xs text-brand hover:text-brand-hover tracking-wide">Explore Boîte Rouge →</a>
+        </div>
+        <div class="rounded-card border border-border-soft bg-card p-8 md:p-10 self-start">
+          <p class="text-heading font-medium mb-5">The engagement included:</p>
+          <ul>
+            {engagement.map((e) => (
+              <li class="py-3 border-t border-border-hairline text-secondary leading-relaxed">{e}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-12 md:gap-16">
+      <h2 class={sectionTitle}>Corporate discipline. Entrepreneurial execution.</h2>
+      <div>
+        <p class="text-lg leading-[1.7] text-secondary mb-8">
+          My professional background spans investment banking, financial technology, consulting, entrepreneurship, software development and operational transformation.
+        </p>
+        <ul class="border-t border-border-soft mb-8">
+          {background.map((b) => (
+            <li class="py-3 border-b border-border-soft text-body leading-relaxed">{b}</li>
+          ))}
+        </ul>
+        <p class="text-secondary leading-relaxed mb-4">
+          Having worked in complex corporate environments and built businesses of my own, I understand both the structure required to operate effectively and the flexibility entrepreneurs need to move quickly.
+        </p>
+        <p class="text-secondary leading-relaxed">
+          I combine established project management discipline with modern AI-assisted development to shorten the distance between identifying a problem and delivering a working solution.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-2 gap-16">
+      <div>
+        <h2 class={`${sectionTitle} mb-8`}>Who I work with</h2>
+        <p class="text-secondary leading-relaxed mb-8">
+          I work best with founder-led businesses that have demonstrated demand for their products or services but need stronger operational capabilities to reach their next stage of growth.
+        </p>
+        <p class="text-heading font-medium mb-3">Typically, you have:</p>
+        <ul class="mb-8">
+          {idealClient.map((c) => (
+            <li class="py-3 border-t border-border-soft text-body leading-relaxed">{c}</li>
+          ))}
+        </ul>
+        <p class="text-secondary leading-relaxed">
+          I'm particularly interested in businesses where operational improvements and technology can create meaningful, lasting value.
+        </p>
+      </div>
+      <div>
+        <h2 class={`${sectionTitle} mb-8`}>What this is not</h2>
+        <ul class="mb-8">
+          {notThis.map((n) => (
+            <li class="py-3 border-t border-border-soft text-secondary leading-relaxed">{n}</li>
+          ))}
+        </ul>
+        <p class="text-heading leading-relaxed">
+          I work on the operating infrastructure of your business, with a focus on delivering practical improvements and measurable outcomes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border-soft">
+    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-12 md:gap-16">
+      <h2 class={sectionTitle}>Working together</h2>
+      <div>
+        <p class="text-lg leading-[1.7] text-secondary mb-5">
+          Engagements are structured around the needs of the business, the scope of the transformation and the level of operational involvement required.
+        </p>
+        <p class="text-lg leading-[1.7] text-secondary mb-5">
+          I typically work through fixed-scope transformation projects or ongoing fractional leadership engagements.
+        </p>
+        <p class="text-lg leading-[1.7] text-secondary">
+          We begin with a conversation about where your business is today, where you want it to go, and what's currently standing in the way.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="border-t border-border-soft">
+    <div class="max-w-3xl mx-auto px-6 py-24 text-center">
+      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-5">
+        What would you build if your operations could keep up with your ambition?
+      </h2>
+      <p class="text-lg text-secondary mb-10">Let's talk about your business.</p>
+      <a href={CALL} class={button}>Book an introductory call</a>
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-label-alt mt-8">
+        Remote engagements · International clients · Selective client portfolio
+      </p>
+    </div>
+  </section>
+</BaseLayout>
