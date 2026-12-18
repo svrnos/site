@@ -1,23 +1,75 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import RegisterLayout from "../layouts/RegisterLayout.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { ORGANISATION, SITE } from "../lib/organisation";
 
-const publications = [
-  { href: "/research/generation-gap", title: "The Generation Gap", text: "Research into safety behavior across production AI systems." },
-  { href: "/research/svrnos-7-layer-model", title: "The SVRNOS 7-Layer Model", text: "A framework for locating governance controls within AI systems." },
-  { href: "/research/governance-error-register", title: "Governance Error Register", text: "A classification system for AI governance failures." },
-  { href: "/research/non-content-safety-attestation", title: "Non-Content Safety Attestation", text: "A specification for recording governance decisions without exposing the underlying content." },
-  { href: "/insights", title: "Insights", text: "Previous articles and analysis." },
+const work = [
+  {
+    label: "Digital fire-safety register · Independent product",
+    title: "Boîte Rouge",
+    body: [
+      "Fire-safety records are spread across registers, inspection reports, maintenance documents, and correspondence with service providers.",
+      "Boîte Rouge brings them together in a digital register for French establishments open to the public (ERP). It helps establishments track their inspections, interventions, anomalies, deadlines, and supporting documents.",
+      "The product grew out of an opportunity identified while working with fire-safety professionals. Their knowledge of the regulations and day-to-day responsibilities shapes the product.",
+    ],
+    link: { label: "boiterouge.fr →", href: "https://boiterouge.fr" },
+  },
+  {
+    label: "Internal business tools · Business transformation",
+    title: "Client-built software",
+    body: [
+      "For a services business, I built an internal application to manage commercial activity, including opportunities, tenders, pricing, and follow-ups.",
+      "The project began with a practical problem: the existing tools didn't support the way the team worked.",
+      "Rather than introduce another disconnected system, I built the missing functionality around their existing platform and processes.",
+    ],
+    link: null,
+  },
 ];
 
-const earlierProducts = [
-  { href: "https://sim95.com", title: "SIM95", text: "Human identity diagnostic and screening." },
-  { href: "https://kingsango.com", title: "Sango Voice", text: "Governed voice presets for AI systems." },
-  { href: "https://kingsango.com/guard", title: "Sango Guard", text: "A runtime safety layer for LLM products." },
+const howIWork = [
+  {
+    title: "Understand the problem. Find the gap. Build what’s missing.",
+    body: [
+      "I don't need to be the expert in every industry I work with. That knowledge comes from the people who work in it every day.",
+      "My contribution is to understand the problem, identify a workable solution, decide what to build, and get it delivered.",
+      "I use AI extensively for development, alongside project management and strategy. AI makes it possible to build and test ideas much faster. Project discipline keeps the work focused on solving the actual problem.",
+    ],
+  },
+  {
+    title: "Why sovereignty?",
+    body: [
+      "I believe people and organizations should have more control over the information, processes, and decisions their work depends on.",
+      "That means being able to see what is happening, understand what needs attention, and make informed decisions without relying on fragmented or opaque systems.",
+      "That's the principle behind SVRNOS.",
+    ],
+  },
 ];
+
+const registers = [
+  {
+    label: "Research and publications",
+    items: [
+      { href: "/research/generation-gap", title: "The Generation Gap", text: "Research into safety behavior across production AI systems." },
+      { href: "/research/svrnos-7-layer-model", title: "The SVRNOS 7-Layer Model", text: "A framework for locating governance controls within AI systems." },
+      { href: "/research/governance-error-register", title: "Governance Error Register", text: "A classification system for AI governance failures." },
+      { href: "/research/non-content-safety-attestation", title: "Non-Content Safety Attestation", text: "A specification for recording governance decisions without exposing the underlying content." },
+      { href: "/insights", title: "Insights", text: "Previous articles and analysis." },
+    ],
+  },
+  {
+    label: "Earlier products",
+    items: [
+      { href: "https://sim95.com", title: "SIM95", text: "Human identity diagnostic and screening." },
+      { href: "https://kingsango.com", title: "Sango Voice", text: "Governed voice presets for AI systems." },
+      { href: "https://kingsango.com/guard", title: "Sango Guard", text: "A runtime safety layer for LLM products." },
+    ],
+  },
+];
+
+const column = (index: number, first: string) =>
+  index === 0 ? first : "border-t border-border md:border-t-0 md:border-l md:pl-4";
 ---
-<BaseLayout
+<RegisterLayout
   title="SVRNOS - Building systems that put people back in control"
   description="SVRNOS builds independent software products and helps businesses transform the way they operate."
 >
@@ -39,198 +91,145 @@ const earlierProducts = [
       }}
     />
   </Fragment>
-  <!-- Hero -->
-  <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
-    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-7">
-      SVRNOS
-    </p>
-    <h1 class="font-serif text-4xl md:text-[72px] font-normal text-heading leading-[1.05] tracking-tight max-w-[20ch] mb-9">
-      Building systems that put people
-      <em class="text-brand">back in control</em>.
-    </h1>
-    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] mb-5 font-light">
-      SVRNOS builds independent software products and helps businesses
-      transform the way they operate.
-    </p>
-    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] font-light">
-      Some projects begin with a market opportunity I identify. Others begin
-      with an operational challenge a client needs solved. In both cases, I
-      bring together strategy, technology and execution to build solutions
-      that create lasting value.
-    </p>
-  </section>
 
-  <!-- What I do -->
-  <section class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-12">What I do</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-px rounded-card overflow-hidden border border-border-soft bg-border-soft">
-        <article class="bg-card p-10 md:p-14">
-          <h3 class="font-serif text-3xl font-normal text-heading mb-3">Independent Products</h3>
-          <p class="text-secondary leading-relaxed mb-7">
-            I identify underserved markets and develop software products that
-            address real operational needs, from initial concept through
-            development and launch.
-          </p>
-          <a href="#work" class="font-mono text-xs text-brand hover:text-brand-hover tracking-wide">
-            Explore our products →
-          </a>
-        </article>
-        <article class="bg-card p-10 md:p-14">
-          <h3 class="font-serif text-3xl font-normal text-heading mb-3">Business Transformation</h3>
-          <p class="text-secondary leading-relaxed mb-7">
-            I work inside founder-led businesses as a fractional operational
-            leader, helping them build scalable processes, effective teams and
-            technology that supports their growth.
-          </p>
-          <a href="/advisory" class="font-mono text-xs text-brand hover:text-brand-hover tracking-wide">
-            Explore advisory services →
-          </a>
-        </article>
+  <section>
+    <div class="page pt-10 pb-12 md:pt-14 md:pb-20">
+      <p class="type-label">SVRNOS</p>
+      <h1 class="type-display mt-8 max-w-[13ch] md:mt-12">
+        Building systems that put people back in control.
+      </h1>
+    </div>
+    <div class="border-t border-border">
+      <div class="page grid gap-x-8 gap-y-6 py-8 md:grid-cols-12 md:py-12">
+        <p class="type-lede md:col-span-6">
+          SVRNOS builds independent software products and helps businesses transform the way
+          they operate.
+        </p>
+        <p class="max-w-[38rem] md:col-span-5 md:col-start-8">
+          Some projects begin with a market opportunity I identify. Others begin with an
+          operational challenge a client needs solved. In both cases, I bring together
+          strategy, technology and execution to build solutions that create lasting value.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- The work -->
-  <section id="work" class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-12">The work</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <article class="rounded-card border border-border-soft bg-card p-10 md:p-14">
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-3">Digital fire-safety register · Independent product</p>
-          <h3 class="font-serif text-3xl font-normal text-heading mb-5">Boîte Rouge</h3>
-          <p class="text-secondary leading-relaxed mb-4">
-            Fire-safety records are spread across registers, inspection reports,
-            maintenance documents, and correspondence with service providers.
-          </p>
-          <p class="text-secondary leading-relaxed mb-4">
-            Boîte Rouge brings them together in a digital register for French
-            establishments open to the public (ERP). It helps establishments track
-            their inspections, interventions, anomalies, deadlines, and supporting
-            documents.
-          </p>
-          <p class="text-secondary leading-relaxed mb-7">
-            The product grew out of an opportunity identified while working with
-            fire-safety professionals. Their knowledge of the regulations and
-            day-to-day responsibilities shapes the product.
-          </p>
-          <a href="https://boiterouge.fr" class="font-mono text-xs text-brand hover:text-brand-hover tracking-wide">
-            boiterouge.fr →
-          </a>
-        </article>
-        <article class="rounded-card border border-border-soft bg-card p-10 md:p-14">
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand mb-3">Internal business tools · Business transformation</p>
-          <h3 class="font-serif text-3xl font-normal text-heading mb-5">Client-built software</h3>
-          <p class="text-secondary leading-relaxed mb-4">
-            For a services business, I built an internal application to manage
-            commercial activity, including opportunities, tenders, pricing, and
-            follow-ups.
-          </p>
-          <p class="text-secondary leading-relaxed mb-4">
-            The project began with a practical problem: the existing tools didn't
-            support the way the team worked.
-          </p>
-          <p class="text-secondary leading-relaxed">
-            Rather than introduce another disconnected system, I built the missing
-            functionality around their existing platform and processes.
-          </p>
-        </article>
-      </div>
+  <section class="border-t border-foreground">
+    <div class="page">
+      <h2 class="type-section py-8 md:py-12">What I do</h2>
     </div>
-  </section>
-
-  <!-- How I work -->
-  <section class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-12">How I work</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div>
-          <h3 class="font-serif text-2xl md:text-[28px] font-normal text-heading leading-tight mb-5">
-            Understand the problem. Find the gap. Build what’s missing.
-          </h3>
-          <p class="text-secondary leading-relaxed mb-4">
-            I don't need to be the expert in every industry I work with. That
-            knowledge comes from the people who work in it every day.
+    <div class="border-t border-border">
+      <div class="page grid md:grid-cols-2">
+        <div class="flex flex-col py-8 md:py-10 md:pr-10">
+          <h3 class="type-entry">Independent Products</h3>
+          <p class="mt-5 mb-8 max-w-[34rem]">
+            I identify underserved markets and develop software products that address real
+            operational needs, from initial concept through development and launch.
           </p>
-          <p class="text-secondary leading-relaxed mb-4">
-            My contribution is to understand the problem, identify a workable
-            solution, decide what to build, and get it delivered.
-          </p>
-          <p class="text-secondary leading-relaxed">
-            I use AI extensively for development, alongside project management
-            and strategy. AI makes it possible to build and test ideas much faster.
-            Project discipline keeps the work focused on solving the actual problem.
-          </p>
+          <a href="#work" class="link-signal mt-auto w-fit">Explore our products →</a>
         </div>
-        <div>
-          <h3 class="font-serif text-2xl md:text-[28px] font-normal text-heading leading-tight mb-5">
-            Why sovereignty?
-          </h3>
-          <p class="text-secondary leading-relaxed mb-4">
-            I believe people and organizations should have more control over the
-            information, processes, and decisions their work depends on.
+        <div class="flex flex-col border-t border-border py-8 md:border-t-0 md:border-l md:py-10 md:pl-4">
+          <h3 class="type-entry">Business Transformation</h3>
+          <p class="mt-5 mb-8 max-w-[34rem]">
+            I work inside founder-led businesses as a fractional operational leader, helping
+            them build scalable processes, effective teams and technology that supports their
+            growth.
           </p>
-          <p class="text-secondary leading-relaxed mb-4">
-            That means being able to see what is happening, understand what needs
-            attention, and make informed decisions without relying on fragmented
-            or opaque systems.
-          </p>
-          <p class="text-secondary leading-relaxed">That's the principle behind SVRNOS.</p>
+          <a href="/advisory" class="link-signal mt-auto w-fit">Explore advisory services →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Research -->
-  <section id="research" class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-4">Research</h2>
-      <p class="text-lg text-secondary max-w-[58ch] mb-4">
-        Before my current focus on software products and client projects, I
-        explored AI governance, human identity, and the behavior of complex
-        systems.
-      </p>
-      <p class="text-lg text-secondary max-w-[58ch] mb-12">
-        That work remains available here, alongside earlier products developed
-        through SVRNOS.
-      </p>
-
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-3">Research and publications</p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-14">
-        {publications.map((p) => (
-          <a href={p.href} class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors">
-            <h3 class="font-serif text-2xl font-normal text-heading mb-2">{p.title}</h3>
-            <p class="text-secondary text-sm leading-relaxed">{p.text}</p>
-          </a>
-        ))}
-      </div>
-
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-3">Earlier products</p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {earlierProducts.map((p) => (
-          <a href={p.href} class="rounded-card border border-border-soft bg-card p-7 hover:bg-hover transition-colors">
-            <h3 class="font-serif text-2xl font-normal text-heading mb-2">{p.title}</h3>
-            <p class="text-secondary text-sm leading-relaxed">{p.text}</p>
-          </a>
+  <section id="work" class="border-t border-foreground">
+    <div class="page">
+      <h2 class="type-section py-8 md:py-12">The work</h2>
+    </div>
+    <div class="border-t border-border">
+      <div class="page grid md:grid-cols-2">
+        {work.map((entry, index) => (
+          <article class={`flex flex-col py-8 md:py-10 ${column(index, "md:pr-10")}`}>
+            <p class="type-label">{entry.label}</p>
+            <h3 class="type-section mt-6">{entry.title}</h3>
+            <div class="copy mt-8">
+              {entry.body.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+            {entry.link && (
+              <a href={entry.link.href} class="link-signal mt-auto w-fit pt-8">{entry.link.label}</a>
+            )}
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="border-t border-border-soft">
-    <div class="max-w-3xl mx-auto px-6 py-24 text-center">
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-4">Have a problem worth solving?</h2>
-      <p class="text-lg text-secondary mb-10">
-        If you've identified a gap in your business, need a tool that doesn't
-        exist, or have a software project you'd like to discuss, get in touch.
-      </p>
-      <a
-        href="mailto:contact@svrnos.com"
-        class="inline-flex h-11 items-center px-7 rounded-button text-sm font-medium text-on-brand bg-brand hover:bg-brand-hover transition-colors"
-      >
-        Contact SVRNOS — contact@svrnos.com
-      </a>
+  <section class="border-t border-foreground">
+    <div class="page">
+      <h2 class="type-section py-8 md:py-12">How I work</h2>
+    </div>
+    <div class="border-t border-border">
+      <div class="page grid md:grid-cols-2">
+        {howIWork.map((entry, index) => (
+          <div class={`py-8 md:py-10 ${column(index, "md:pr-10")}`}>
+            <h3 class="type-entry max-w-[22ch] md:min-h-[3.3em]">{entry.title}</h3>
+            <div class="copy mt-6">
+              {entry.body.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
-</BaseLayout>
+
+  <section id="research" class="border-t border-foreground">
+    <div class="page grid gap-x-8 gap-y-6 py-8 md:grid-cols-12 md:py-12">
+      <h2 class="type-section md:col-span-5">Research</h2>
+      <div class="copy md:col-span-6 md:col-start-7">
+        <p>
+          Before my current focus on software products and client projects, I explored AI
+          governance, human identity, and the behavior of complex systems.
+        </p>
+        <p>
+          That work remains available here, alongside earlier products developed through
+          SVRNOS.
+        </p>
+      </div>
+    </div>
+    {registers.map((register) => (
+      <div class="border-t border-foreground">
+        <div class="page">
+          <p class="type-label py-3">{register.label}</p>
+          <ul class="border-b border-border md:border-b-0">
+            {register.items.map((item) => (
+              <li class="border-t border-border">
+                <a href={item.href} class="group grid gap-x-8 gap-y-1 py-4 md:grid-cols-12 md:py-5">
+                  <h3 class="type-row text-primary underline decoration-1 underline-offset-[0.3em] group-hover:text-foreground md:col-span-5">
+                    {item.title}
+                  </h3>
+                  <p class="md:col-span-6 md:col-start-7">{item.text}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section id="contact" class="border-t border-foreground">
+    <div class="page py-12 md:py-20">
+      <h2 class="type-statement">Have a problem worth solving?</h2>
+      <div class="mt-10 grid items-end gap-x-8 gap-y-8 md:mt-16 md:grid-cols-12">
+        <p class="type-lede md:col-span-6">
+          If you've identified a gap in your business, need a tool that doesn't exist, or
+          have a software project you'd like to discuss, get in touch.
+        </p>
+        <div class="md:col-span-5 md:col-start-8">
+          <a href="mailto:contact@svrnos.com" class="button-signal w-full md:w-auto">
+            Contact SVRNOS — contact@svrnos.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</RegisterLayout>

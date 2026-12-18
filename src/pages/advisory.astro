@@ -1,5 +1,7 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import RegisterLayout from "../layouts/RegisterLayout.astro";
+import portrait from "../assets/sushee-profile.jpg";
 
 const CALL = "mailto:contact@svrnos.com?subject=Advisory%20enquiry";
 
@@ -12,6 +14,12 @@ const symptoms = [
   "Responsibilities are unclear, and accountability is inconsistent.",
   "You keep hiring people to compensate for inefficient processes.",
   "You have a clear vision for your business, but no reliable mechanism for executing it.",
+];
+
+const operator = [
+  "I work directly with founders, leadership teams and the people responsible for doing the work.",
+  "They bring the industry knowledge. I bring the ability to analyse, structure, build and execute.",
+  "I don't need to know your industry better than you do. I need to understand it well enough to help you operate more effectively.",
 ];
 
 const areas = [
@@ -55,6 +63,19 @@ const phases = [
   },
 ];
 
+const redundant = [
+  "I don't measure success by how long a client needs me.",
+  "I measure it by how effectively the business operates once I'm gone.",
+  "The systems belong to you. The knowledge stays with your team. The business moves forward without dependency on an external consultant.",
+];
+
+const caseStudy = [
+  "A specialist services company had an established customer base, a growing team and an existing internal software platform. However, its commercial operations were spread across disconnected tools, manual processes and individual knowledge.",
+  "Rather than introduce another standalone application, I worked with the team to understand how the business operated and identify the missing capabilities.",
+  "The result: an integrated commercial management system built around the company's actual operations and deployed within the three-month engagement.",
+  "The project also revealed an unmet opportunity in the company's industry, which subsequently led to the development of Boîte Rouge as an independent software product.",
+];
+
 const engagement = [
   "Mapping commercial workflows and operational requirements.",
   "Designing and developing an integrated CRM.",
@@ -90,236 +111,266 @@ const notThis = [
   "A strategy presentation followed by a handover of recommendations.",
 ];
 
-const sectionTitle = "font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight";
-const button = "inline-flex h-11 items-center px-7 rounded-button text-sm font-medium text-on-brand bg-brand hover:bg-brand-hover transition-colors";
+const largeRegister = "register type-row font-medium";
 ---
-<BaseLayout
+<RegisterLayout
   title="Fractional COO & Business Transformation | SVRNOS"
   description="Hands-on operational leadership for founder-led businesses. Strategy execution, process improvement, technology, AI and scalable operations."
   current="advisory"
 >
-  <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
-    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-7">
-      SVRNOS · Fractional COO &amp; Business Transformation
-    </p>
-    <h1 class="font-serif text-4xl md:text-[72px] font-normal text-heading leading-[1.05] tracking-tight max-w-[18ch] mb-9">
-      You have the vision. <em class="block text-brand">I build the operation that delivers it.</em>
-    </h1>
-    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] mb-5 font-light">
-      Growing a business and building an organisation capable of supporting that growth are two different challenges.
-    </p>
-    <p class="text-lg leading-[1.7] text-secondary max-w-[60ch] mb-5 font-light">
-      I work inside founder-led businesses to identify what's holding them back, build the systems they need, and turn strategic ambitions into operational reality.
-    </p>
-    <p class="text-lg leading-[1.7] text-heading max-w-[60ch] mb-10">
-      I don't just recommend what should change. I make it happen.
-    </p>
-    <a href={CALL} class={button}>Book an introductory call</a>
-    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-label-alt mt-8 max-w-[70ch] leading-relaxed">
-      Executive MBA, HEC Paris · PMP Certified · International corporate and entrepreneurial experience
-    </p>
+  <section>
+    <div class="page pt-10 pb-12 md:pt-14 md:pb-20">
+      <p class="type-label">SVRNOS · Fractional COO &amp; Business Transformation</p>
+      <h1 class="type-display mt-8 max-w-[15ch] md:mt-12">
+        You have the vision. I build the operation that delivers it.
+      </h1>
+    </div>
+    <div class="border-t border-border">
+      <div class="page grid gap-x-8 gap-y-10 py-8 md:grid-cols-12 md:py-12">
+        <div class="flex w-full max-w-md items-start gap-4 md:col-span-4">
+          <Image
+            src={portrait}
+            alt=""
+            width={768}
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[2/3] w-2/3 shrink-0 object-cover"
+          />
+          <p class="type-row">Sushee Nzeutem</p>
+        </div>
+        <p class="type-lede md:col-span-4 md:col-start-5">
+          Growing a business and building an organisation capable of supporting that growth are
+          two different challenges.
+        </p>
+        <div class="md:col-span-4 md:col-start-9">
+          <div class="copy">
+            <p>
+              I work inside founder-led businesses to identify what's holding them back, build the
+              systems they need, and turn strategic ambitions into operational reality.
+            </p>
+            <p>I don't just recommend what should change. I make it happen.</p>
+          </div>
+          <a href={CALL} class="button-signal mt-8 w-full sm:w-auto">Book an introductory call</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-border">
+      <div class="page py-4">
+        <p class="type-label">
+          Executive MBA, HEC Paris · PMP Certified · International corporate and entrepreneurial
+          experience
+        </p>
+      </div>
+    </div>
   </section>
 
-  <section class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-12 md:gap-16">
-      <div>
-        <h2 class={`${sectionTitle} mb-8`}>Has your business outgrown the way it operates?</h2>
-        <p class="text-secondary leading-relaxed mb-4">Revenue is growing. Your team is expanding. Opportunities are multiplying.</p>
-        <p class="text-secondary leading-relaxed">But the organisation behind the business hasn't kept up.</p>
+  <section class="border-t border-foreground">
+    <div class="page grid gap-x-8 gap-y-10 py-10 md:grid-cols-12 md:py-16">
+      <div class="md:col-span-5">
+        <h2 class="type-section">Has your business outgrown the way it operates?</h2>
+        <div class="copy mt-8">
+          <p>Revenue is growing. Your team is expanding. Opportunities are multiplying.</p>
+          <p>But the organisation behind the business hasn't kept up.</p>
+        </div>
       </div>
-      <div>
-        <ul class="border-t border-border-soft">
-          {symptoms.map((s) => (
-            <li class="py-4 border-b border-border-soft text-body leading-relaxed">{s}</li>
-          ))}
+      <div class="md:col-span-6 md:col-start-7">
+        <ul class={largeRegister}>
+          {symptoms.map((item) => <li>{item}</li>)}
         </ul>
-        <p class="text-secondary leading-relaxed mt-10 mb-3">You may not need more people, more software or more meetings.</p>
-        <p class="font-serif text-2xl md:text-3xl text-heading leading-snug">You may simply need a better operating system for your business.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-12 md:gap-16">
-      <h2 class={sectionTitle}>An operator inside your business.</h2>
-      <div>
-        <p class="text-lg leading-[1.7] text-secondary mb-5">
-          I combine strategic thinking, project management, technology and hands-on execution to help businesses move from founder-dependent operations to structured, scalable organisations.
-        </p>
-        <p class="text-lg leading-[1.7] text-secondary mb-5">
-          I work directly with founders, leadership teams and the people responsible for doing the work.
-        </p>
-        <p class="text-lg leading-[1.7] text-secondary mb-5">
-          They bring the industry knowledge. I bring the ability to analyse, structure, build and execute.
-        </p>
-        <p class="text-lg leading-[1.7] text-heading">
-          I don't need to know your industry better than you do. I need to understand it well enough to help you operate more effectively.
+        <p class="mt-10">You may not need more people, more software or more meetings.</p>
+        <p class="type-entry mt-3 max-w-[24ch]">
+          You may simply need a better operating system for your business.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <h2 class={`${sectionTitle} mb-12`}>Areas of intervention</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-px rounded-card overflow-hidden border border-border-soft bg-border-soft">
-        {areas.map((a) => (
-          <article class="bg-card p-8 md:p-10">
-            <h3 class="font-serif text-2xl font-normal text-heading mb-3">{a.title}</h3>
-            <p class="text-secondary leading-relaxed">{a.text}</p>
-          </article>
+  <section class="border-t border-foreground">
+    <div class="page grid gap-x-8 gap-y-8 py-10 md:grid-cols-12 md:py-16">
+      <h2 class="type-section md:col-span-5">An operator inside your business.</h2>
+      <div class="md:col-span-6 md:col-start-7">
+        <p class="type-lede">
+          I combine strategic thinking, project management, technology and hands-on execution to
+          help businesses move from founder-dependent operations to structured, scalable
+          organisations.
+        </p>
+        <div class="copy mt-6">
+          {operator.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-foreground">
+    <div class="page">
+      <h2 class="type-section py-8 md:py-12">Areas of intervention</h2>
+    </div>
+    <div class="border-t border-border">
+      <div class="page">
+        {areas.map((area, index) => (
+          <div class={`grid gap-x-8 gap-y-2 py-5 md:grid-cols-12 md:py-6 ${index === 0 ? "" : "border-t border-border"}`}>
+            <h3 class="type-entry md:col-span-5">{area.title}</h3>
+            <p class="max-w-[38rem] md:col-span-6 md:col-start-7">{area.text}</p>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <h2 class={`${sectionTitle} mb-16`}>From diagnosis to independence.</h2>
-      <ol class="grid grid-cols-1 md:grid-cols-3">
-        {phases.map((p) => (
-          <li class="relative border-l md:border-l-0 md:border-t border-border pl-8 md:pl-0 md:pr-10 pb-12 md:pb-0 md:pt-10 last:pb-0">
-            <span class="absolute -left-[5px] top-0 md:left-0 md:-top-[5px] w-[9px] h-[9px] rounded-full bg-brand"></span>
-            <p class="font-mono text-xs tracking-[0.18em] text-brand mb-4">{p.number}</p>
-            <h3 class="font-serif text-3xl font-normal text-heading mb-1">{p.title}</h3>
-            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-label-alt mb-6">{p.subtitle}</p>
-            {p.paragraphs.map((t) => (
-              <p class="text-secondary leading-relaxed mb-4 last:mb-0">{t}</p>
-            ))}
+  <section class="border-t border-foreground">
+    <div class="page">
+      <h2 class="type-section py-8 md:py-12">From diagnosis to independence.</h2>
+      <ol class="grid pb-10 md:grid-cols-3 md:pb-16">
+        {phases.map((phase) => (
+          <li class="relative border-t border-foreground pt-6 pb-10 md:pr-10 md:pb-0">
+            <span aria-hidden="true" class="absolute top-0 left-0 size-[0.6875rem] -translate-y-1/2 bg-foreground"></span>
+            <p class="text-[3.5rem] leading-none font-medium tracking-[-0.04em] tabular-nums">{phase.number}</p>
+            <h3 class="type-entry mt-6">{phase.title}</h3>
+            <p class="type-label mt-2">{phase.subtitle}</p>
+            <div class="copy mt-6">
+              {phase.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="bg-brand">
-    <div class="max-w-4xl mx-auto px-6 py-28 text-center">
-      <h2 class="font-serif text-4xl md:text-6xl font-normal text-on-brand leading-[1.08] tracking-tight mb-10">
-        My goal is to make myself redundant.
-      </h2>
-      <p class="text-lg leading-[1.7] text-on-brand/85 mb-2">I don't measure success by how long a client needs me.</p>
-      <p class="text-lg leading-[1.7] text-on-brand/85 mb-8">I measure it by how effectively the business operates once I'm gone.</p>
-      <p class="text-lg leading-[1.7] text-on-brand max-w-[52ch] mx-auto">
-        The systems belong to you. The knowledge stays with your team. The business moves forward without dependency on an external consultant.
-      </p>
+  <section class="bg-foreground text-background">
+    <div class="page py-14 md:py-24">
+      <h2 class="type-statement max-w-[14ch]">My goal is to make myself redundant.</h2>
+      <div class="mt-12 grid md:mt-20 md:grid-cols-3">
+        {redundant.map((paragraph) => (
+          <p class="border-t border-background/35 py-5 md:pr-10 md:pb-0">{paragraph}</p>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="border-b border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-brand mb-5">Case study</p>
-      <h2 class={`${sectionTitle} max-w-[24ch] mb-5`}>From fragmented operations to an integrated commercial system.</h2>
-      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-label-alt mb-14">
-        Professional services company · France · Three-month engagement
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
-        <div>
-          <p class="text-secondary leading-relaxed mb-4">
-            A specialist services company had an established customer base, a growing team and an existing internal software platform. However, its commercial operations were spread across disconnected tools, manual processes and individual knowledge.
-          </p>
-          <p class="text-secondary leading-relaxed mb-10">
-            Rather than introduce another standalone application, I worked with the team to understand how the business operated and identify the missing capabilities.
-          </p>
-          <p class="font-serif text-2xl text-heading leading-snug border-l-2 border-brand pl-6 mb-10">
-            The result: an integrated commercial management system built around the company's actual operations and deployed within the three-month engagement.
-          </p>
-          <p class="text-secondary leading-relaxed mb-6">
-            The project also revealed an unmet opportunity in the company's industry, which subsequently led to the development of Boîte Rouge as an independent software product.
-          </p>
-          <a href="https://boiterouge.fr" class="font-mono text-xs text-brand hover:text-brand-hover tracking-wide">Explore Boîte Rouge →</a>
+  <section>
+    <div class="page py-10 md:py-16">
+      <p class="type-label">Case study</p>
+      <h2 class="type-section mt-6 max-w-[22ch]">
+        From fragmented operations to an integrated commercial system.
+      </h2>
+      <p class="type-label mt-6">Professional services company · France · Three-month engagement</p>
+    </div>
+    <div class="border-t border-border">
+      <div class="page grid gap-x-8 md:grid-cols-12">
+        <div class="py-8 md:col-span-7 md:py-10">
+          <div class="copy">
+            {caseStudy.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <a href="https://boiterouge.fr" class="link-signal mt-8 inline-block">Explore Boîte Rouge →</a>
         </div>
-        <div class="rounded-card border border-border-soft bg-card p-8 md:p-10 self-start">
-          <p class="text-heading font-medium mb-5">The engagement included:</p>
-          <ul>
-            {engagement.map((e) => (
-              <li class="py-3 border-t border-border-hairline text-secondary leading-relaxed">{e}</li>
-            ))}
+        <div class="border-t border-border py-8 md:col-span-5 md:-ml-4 md:border-t-0 md:border-l md:py-10 md:pl-4">
+          <p class="type-row mb-5">The engagement included:</p>
+          <ul class="register">
+            {engagement.map((item) => <li>{item}</li>)}
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-12 md:gap-16">
-      <h2 class={sectionTitle}>Corporate discipline. Entrepreneurial execution.</h2>
-      <div>
-        <p class="text-lg leading-[1.7] text-secondary mb-8">
-          My professional background spans investment banking, financial technology, consulting, entrepreneurship, software development and operational transformation.
+  <section class="border-t border-foreground">
+    <div class="page grid gap-x-8 gap-y-8 py-10 md:grid-cols-12 md:py-16">
+      <div class="md:col-span-5">
+        <h2 class="type-section">Corporate discipline. Entrepreneurial execution.</h2>
+        <p class="mt-8 max-w-[30rem]">
+          My professional background spans investment banking, financial technology, consulting,
+          entrepreneurship, software development and operational transformation.
         </p>
-        <ul class="border-t border-border-soft mb-8">
-          {background.map((b) => (
-            <li class="py-3 border-b border-border-soft text-body leading-relaxed">{b}</li>
-          ))}
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <ul class={largeRegister}>
+          {background.map((item) => <li>{item}</li>)}
         </ul>
-        <p class="text-secondary leading-relaxed mb-4">
-          Having worked in complex corporate environments and built businesses of my own, I understand both the structure required to operate effectively and the flexibility entrepreneurs need to move quickly.
+        <div class="copy mt-10">
+          <p>
+            Having worked in complex corporate environments and built businesses of my own, I
+            understand both the structure required to operate effectively and the flexibility
+            entrepreneurs need to move quickly.
+          </p>
+          <p>
+            I combine established project management discipline with modern AI-assisted
+            development to shorten the distance between identifying a problem and delivering a
+            working solution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-foreground">
+    <div class="page grid md:grid-cols-2">
+      <div class="py-10 md:py-16 md:pr-10">
+        <h2 class="type-section">Who I work with</h2>
+        <p class="mt-8 max-w-[34rem]">
+          I work best with founder-led businesses that have demonstrated demand for their products
+          or services but need stronger operational capabilities to reach their next stage of
+          growth.
         </p>
-        <p class="text-secondary leading-relaxed">
-          I combine established project management discipline with modern AI-assisted development to shorten the distance between identifying a problem and delivering a working solution.
+        <p class="type-row mt-8 mb-5">Typically, you have:</p>
+        <ul class="register">
+          {idealClient.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="mt-8 max-w-[34rem]">
+          I'm particularly interested in businesses where operational improvements and technology
+          can create meaningful, lasting value.
+        </p>
+      </div>
+      <div class="border-t border-foreground py-10 md:border-t-0 md:border-l md:border-border md:py-16 md:pl-4">
+        <h2 class="type-section">What this is not</h2>
+        <ul class="register mt-8">
+          {notThis.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="mt-8 max-w-[34rem]">
+          I work on the operating infrastructure of your business, with a focus on delivering
+          practical improvements and measurable outcomes.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-2 gap-16">
-      <div>
-        <h2 class={`${sectionTitle} mb-8`}>Who I work with</h2>
-        <p class="text-secondary leading-relaxed mb-8">
-          I work best with founder-led businesses that have demonstrated demand for their products or services but need stronger operational capabilities to reach their next stage of growth.
+  <section class="border-t border-foreground">
+    <div class="page grid gap-x-8 gap-y-8 py-10 md:grid-cols-12 md:py-16">
+      <h2 class="type-section md:col-span-5">Working together</h2>
+      <div class="md:col-span-6 md:col-start-7">
+        <p class="type-lede">
+          Engagements are structured around the needs of the business, the scope of the
+          transformation and the level of operational involvement required.
         </p>
-        <p class="text-heading font-medium mb-3">Typically, you have:</p>
-        <ul class="mb-8">
-          {idealClient.map((c) => (
-            <li class="py-3 border-t border-border-soft text-body leading-relaxed">{c}</li>
-          ))}
-        </ul>
-        <p class="text-secondary leading-relaxed">
-          I'm particularly interested in businesses where operational improvements and technology can create meaningful, lasting value.
-        </p>
-      </div>
-      <div>
-        <h2 class={`${sectionTitle} mb-8`}>What this is not</h2>
-        <ul class="mb-8">
-          {notThis.map((n) => (
-            <li class="py-3 border-t border-border-soft text-secondary leading-relaxed">{n}</li>
-          ))}
-        </ul>
-        <p class="text-heading leading-relaxed">
-          I work on the operating infrastructure of your business, with a focus on delivering practical improvements and measurable outcomes.
-        </p>
+        <div class="copy mt-6">
+          <p>
+            I typically work through fixed-scope transformation projects or ongoing fractional
+            leadership engagements.
+          </p>
+          <p>
+            We begin with a conversation about where your business is today, where you want it to
+            go, and what's currently standing in the way.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="border-t border-border-soft">
-    <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-12 md:gap-16">
-      <h2 class={sectionTitle}>Working together</h2>
-      <div>
-        <p class="text-lg leading-[1.7] text-secondary mb-5">
-          Engagements are structured around the needs of the business, the scope of the transformation and the level of operational involvement required.
-        </p>
-        <p class="text-lg leading-[1.7] text-secondary mb-5">
-          I typically work through fixed-scope transformation projects or ongoing fractional leadership engagements.
-        </p>
-        <p class="text-lg leading-[1.7] text-secondary">
-          We begin with a conversation about where your business is today, where you want it to go, and what's currently standing in the way.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="border-t border-border-soft">
-    <div class="max-w-3xl mx-auto px-6 py-24 text-center">
-      <h2 class="font-serif text-4xl md:text-5xl font-normal text-heading leading-[1.1] tracking-tight mb-5">
+  <section id="contact" class="border-t border-foreground">
+    <div class="page py-12 md:py-20">
+      <h2 class="type-statement max-w-[24ch]">
         What would you build if your operations could keep up with your ambition?
       </h2>
-      <p class="text-lg text-secondary mb-10">Let's talk about your business.</p>
-      <a href={CALL} class={button}>Book an introductory call</a>
-      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-label-alt mt-8">
-        Remote engagements · International clients · Selective client portfolio
-      </p>
+      <div class="mt-10 grid items-end gap-x-8 gap-y-8 md:mt-16 md:grid-cols-12">
+        <p class="type-lede md:col-span-6">Let's talk about your business.</p>
+        <div class="md:col-span-5 md:col-start-8">
+          <a href={CALL} class="button-signal w-full sm:w-auto">Book an introductory call</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-border">
+      <div class="page py-4">
+        <p class="type-label">Remote engagements · International clients · Selective client portfolio</p>
+      </div>
     </div>
   </section>
-</BaseLayout>
+</RegisterLayout>

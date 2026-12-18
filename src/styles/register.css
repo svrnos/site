@@ -1,0 +1,165 @@
+@import "tailwindcss" source(none);
+@source "../layouts/RegisterLayout.astro";
+@source "../pages/index.astro";
+@source "../pages/advisory.astro";
+
+@theme inline {
+  --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+}
+
+:root {
+  --background: oklch(0.955 0.014 88.7);
+  --foreground: oklch(0.337 0.025 241.5);
+  --primary: oklch(0.54 0.18 38);
+  --primary-foreground: oklch(0.975 0.01 88.7);
+  --border: oklch(0.337 0.025 241.5 / 24%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+@utility page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility type-display {
+  font-size: clamp(2.75rem, 8.4vw, 8.75rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+@utility type-statement {
+  font-size: clamp(2.25rem, 5.8vw, 6rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+@utility type-section {
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+@utility type-entry {
+  font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility type-row {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+@utility type-lede {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility link-signal {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  &:hover {
+    color: var(--color-foreground);
+  }
+}
+
+@utility button-signal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 1.125rem 1.75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: background-color 120ms linear;
+  &:hover {
+    background-color: var(--color-foreground);
+  }
+}
+
+@utility copy {
+  max-width: 38rem;
+  text-wrap: pretty;
+  & > * + * {
+    margin-top: 1em;
+  }
+}
+
+@utility register {
+  border-bottom: 1px solid var(--color-border);
+  & > li {
+    border-top: 1px solid var(--color-border);
+    padding-block: 0.875rem;
+  }
+}
