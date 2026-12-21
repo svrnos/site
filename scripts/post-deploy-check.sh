@@ -47,6 +47,8 @@ FAILED_URLS=()
 declare -a CHECKS=(
   "/|Building systems that put people|mailto:contact@svrnos.com"
   "/advisory|You have the vision|make myself redundant"
+  "/case-study|From founder-dependent sales|One little follow-up, and boom"
+  "/advisory|href=\"/case-study\""
   "/products|Earlier product"
   "/|href=\"https://www.linkedin.com/company/svrnos\"|\"sameAs\":[\"https://www.linkedin.com/company/svrnos\"]"
   "/|\"@type\":\"WebSite\"|\"@id\":\"https://svrnos.com/#organization\""

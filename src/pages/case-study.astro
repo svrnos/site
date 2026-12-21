@@ -1,0 +1,68 @@
+---
+import ArticleLayout from "../layouts/ArticleLayout.astro";
+import { Content } from "../data/case-study.md";
+
+const TITLE = "From founder-dependent sales to a commercial operation the team can run";
+const DEK =
+  "Three months inside a founder-led specialist consultancy: a shared pipeline, a pricing method, a weekly management review, and a working relationship between the people who use the systems and the people who build them.";
+---
+<ArticleLayout
+  title={TITLE}
+  metaTitle={`${TITLE} | SVRNOS`}
+  dek={DEK}
+  description={DEK}
+  category="Case study"
+  current="advisory"
+>
+  <div class="case-study">
+    <Content />
+  </div>
+</ArticleLayout>
+
+<style>
+  .case-study :global(.resultats) {
+    display: grid;
+    gap: 0 2rem;
+    margin: 1.25rem 0 2.5rem;
+  }
+  .case-study :global(.resultats p) {
+    margin: 0;
+    padding: 1rem 0 1.25rem;
+    border-top: 1px solid var(--color-foreground);
+    color: var(--color-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .case-study :global(.resultats strong) {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--color-foreground);
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  @media (min-width: 40rem) {
+    .case-study :global(.resultats) {
+      grid-template-columns: 1fr 1fr;
+    }
+    .case-study :global(.resultats p:last-child) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 48rem) {
+    .case-study :global(.article-figure) {
+      --decalage: calc((min(100vw, 90rem) - 5rem) / 4 + 0.5rem);
+      margin-left: calc(-1 * var(--decalage));
+      width: calc(100% + var(--decalage));
+    }
+  }
+  .case-study :global(table) {
+    margin-bottom: 1.5em;
+  }
+  .case-study :global(hr + h2) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+</style>
