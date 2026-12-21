@@ -53,7 +53,9 @@ After the meeting, Laurent searched the commercial correspondence and found two 
 
 Marc was good at his job. In our first sessions he showed me how he qualified enquiries, why he refused to quote before he understood the client's situation, and how he organised his follow-ups. The expertise was real. The company simply could not reach it without him.
 
-Laurent had hired me to structure the commercial operation, give him visibility into it and make it easier for the team to execute. I worked remotely from Thailand, five hours ahead of the team, with our working days overlapping through the French morning. I was embedded with Laurent, the commercial team, operations and the three-person development team. My job was to analyse how the work was actually done, turn what I found into operating decisions, put those decisions into practice, and hand the result back to the people who would run it.
+Having previously worked on the commercial side of the business, I was already familiar with its services, customers and sales challenges. Laurent brought me back with a broader mandate: to structure the commercial operation, give him visibility into its performance and make it easier for the team to execute.
+
+I worked remotely from Thailand, five hours ahead of the team, with our working days overlapping through the French morning. I was embedded with Laurent, the commercial team, operations and the three-person development team. My job was to analyse how the work was actually done, turn what I found into operating decisions, put those decisions into practice, and hand the result back to the people who would run it.
 
 The holiday meeting set one priority clearly. The next time someone had to pick up an opportunity, its history and its next step should be in the company's shared records.
 
