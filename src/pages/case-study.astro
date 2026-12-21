@@ -1,10 +1,14 @@
 ---
 import ArticleLayout from "../layouts/ArticleLayout.astro";
-import { Content } from "../data/case-study.md";
+import ContentsRail from "../components/ContentsRail.astro";
+import { Content, getHeadings } from "../data/case-study.md";
 
 const TITLE = "From founder-dependent sales to a commercial operation the team can run";
 const DEK =
   "Three months inside a founder-led specialist consultancy: a shared pipeline, a pricing method, a weekly management review, and a working relationship between the people who use the systems and the people who build them.";
+const sections = getHeadings()
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ id: h.slug, label: h.text }));
 ---
 <ArticleLayout
   title={TITLE}
@@ -15,14 +19,31 @@ const DEK =
   current="advisory"
   bareSlot
 >
-  <div class="prose-svrnos case-study">
-    <Content />
+  <div class="case-study-layout">
+    <div class="prose-svrnos case-study">
+      <Content />
+    </div>
+    <ContentsRail sections={sections} label="Case study contents" />
   </div>
 </ArticleLayout>
 
 <style>
+  .case-study-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 52rem) 14rem;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 899px) {
+    .case-study-layout {
+      display: block;
+    }
+  }
   .case-study {
     max-width: 52rem;
+  }
+  .case-study :global(h2[id]) {
+    scroll-margin-top: 1.5rem;
   }
   .case-study :global(.resultats) {
     display: grid;
@@ -56,6 +77,38 @@ const DEK =
   }
   .case-study :global(table) {
     margin-bottom: 1.5em;
+  }
+  .case-study :global(.encadre) {
+    margin: 3.5rem 0 2rem;
+    background: var(--color-foreground);
+    padding: 2rem 1.5rem;
+    color: var(--color-background);
+  }
+  @media (min-width: 40rem) {
+    .case-study :global(.encadre) {
+      padding: 3rem;
+    }
+  }
+  .case-study :global(.encadre h2) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    color: var(--color-background);
+    scroll-margin-top: 4.5rem;
+  }
+  .case-study :global(.encadre p) {
+    color: var(--color-background);
+  }
+  .case-study :global(.encadre p:last-child) {
+    margin-bottom: 0;
+  }
+  .case-study :global(.encadre a) {
+    color: var(--color-background);
+    font-weight: 500;
+  }
+  .case-study :global(.encadre a:hover) {
+    color: var(--color-background);
+    text-decoration-thickness: 2px;
   }
   .case-study :global(hr + h2) {
     margin-top: 0;

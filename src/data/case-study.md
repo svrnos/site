@@ -336,7 +336,7 @@ In his invitation, he wrote:
 >
 > Founder, December 2026
 
----
+<div class="encadre">
 
 ## Could your business hand over its work tomorrow?
 
@@ -349,5 +349,7 @@ A first conversation is about your business: what you need to achieve, where exe
 References available on request.
 
 [Discuss your operation with SVRNOS](mailto:contact@svrnos.com?subject=Business%20transformation%20enquiry)
+
+</div>
 
 <small>Figures come from internal records kept during the engagement, including the 16 October commercial review. Quotes are translated from French. Results describe the commercial operation, not company-wide revenue or profit.</small>
