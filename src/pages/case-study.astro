@@ -13,13 +13,17 @@ const DEK =
   description={DEK}
   category="Case study"
   current="advisory"
+  bareSlot
 >
-  <div class="case-study">
+  <div class="prose-svrnos case-study">
     <Content />
   </div>
 </ArticleLayout>
 
 <style>
+  .case-study {
+    max-width: 52rem;
+  }
   .case-study :global(.resultats) {
     display: grid;
     gap: 0 2rem;
@@ -48,13 +52,6 @@ const DEK =
     }
     .case-study :global(.resultats p:last-child) {
       grid-column: 1 / -1;
-    }
-  }
-  @media (min-width: 48rem) {
-    .case-study :global(.article-figure) {
-      --decalage: calc((min(100vw, 90rem) - 5rem) / 4 + 0.5rem);
-      margin-left: calc(-1 * var(--decalage));
-      width: calc(100% + var(--decalage));
     }
   }
   .case-study :global(table) {
