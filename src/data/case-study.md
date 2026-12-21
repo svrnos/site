@@ -326,6 +326,16 @@ The same day, Laurent set up a separate review with Julien on operations: outsta
 
 In August, handing over the sales pipeline had taken a salesperson's laptop, his phone and two hours of his memory. By December, the founder was setting up the commercial review himself, built on shared records, and extending the same approach to operations.
 
+Six weeks after the engagement ended, the founder approached me with a proposal for a new four-month assignment: designing and launching a network of independent professionals and partner companies, supported by a digital platform intended to scale across industries and countries.
+
+He described the project as central to his vision for the company over the next ten years.
+
+In his invitation, he wrote:
+
+> "Following our experience with Marius, I would be particularly happy to entrust you with this new venture, which I see as a major milestone in the company's history."
+>
+> Founder, December 2026
+
 ---
 
 ## Could your business hand over its work tomorrow?
