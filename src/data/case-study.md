@@ -79,7 +79,7 @@ The correspondence needed work too. The public contact address was a shared mail
 
 I built this workflow into Marius, a commercial workspace inside the company's existing platform. Extending the platform meant working with the records the company already had, rather than adding one more disconnected tool for the team to maintain.
 
-![Shared opportunity pipeline with owners, action dates and next actions, using anonymised or demo records.](/case-study/01-transferable-pipeline.webp)
+![Shared pipeline listing ten opportunities, each with its owner, stage, dated next action and amount.](/case-study/01-transferable-pipeline.webp)
 
 *Once an opportunity is recorded, any authorised colleague can see what has happened, who owns it and what is due next.*
 
@@ -97,7 +97,7 @@ On 15 September, Yanis reported back on the first example:
 
 The client had called Marc, returned the signed quote and paid the deposit. Someone other than the original salesperson had seen the work, understood the context and moved it forward. That was the point of the whole exercise.
 
-![The anonymised €1,800 opportunity and its signed status, or a clearly labelled representative example.](/case-study/02-recovered-opportunity.webp)
+![Record of the €1,800 opportunity, marked as won, with its stage history, main contact, activity log and next action on one page.](/case-study/02-recovered-opportunity.webp)
 
 *The conversation, proposal and next action sit in one record, so a colleague can take over without reconstructing it from someone's memory.*
 
@@ -130,11 +130,11 @@ The hard part was deciding which inputs mattered. Marc pushed back on the number
 
 The resulting rules became a guided costing workspace. Leadership sets and adjusts the pricing parameters. The salesperson answers the relevant questions, sees the calculation and its cost and margin components, and prepares the proposal. Cases that need a specialist decision are still referred to the right person.
 
-![Representative guided questionnaire showing how scope drives the price.](/case-study/03-pricing-discovery.webp)
+![Guided costing questionnaire: the answers on hours of attendance and scope build a €1,530 price, and one missing item is flagged.](/case-study/03-pricing-discovery.webp)
 
 *The questions capture the operational information needed to price a specialist engagement.*
 
-![Fictional example showing workload, costs, margin and selling price.](/case-study/04-pricing-margin.webp)
+![Costing summary with workload factors, a €3,400 first-year fee, a €10,765 annual subscription and an internal margin indicator.](/case-study/04-pricing-margin.webp)
 
 *The salesperson can see where a price comes from; leadership keeps control of the pricing policy.*
 
@@ -193,7 +193,7 @@ On Monday, 12 October, I reviewed the figures with Laurent and Marc. Marc and Ya
 
 The fall in active opportunities came from cleaning the records, not from losing deals. Open tasks went up while overdue tasks went down: work that had lived in notebooks was now visible and being dealt with. Within two weeks, every quote sent had a follow-up scheduled, and only one live opportunity was left without a next step.
 
-![Weekly statistics table cropped to weeks 40 to 43 only (S44 excluded).](/case-study/05-weekly-review.webp)
+![Weekly indicators for weeks 40 to 43: active opportunities fall from 152 to 57, and those with no planned next action from 119 to 1.](/case-study/05-weekly-review.webp)
 
 *Each indicator in the weekly review leads straight to the opportunities and actions behind it.*
 
@@ -243,11 +243,11 @@ Yanis joined at the start of September. I built a ten-stage introductory pathway
 
 I also built business definitions and guidance into the workflows themselves, so people could check them while doing the work, without having to ask whoever trained them.
 
-![Onboarding pathway or a representative training stage.](/case-study/06-onboarding-path.webp)
+![Onboarding pathway for new salespeople, with its ten stages and 57 lessons all completed.](/case-study/06-onboarding-path.webp)
 
 *New team members start from the same foundation before building expertise through supervised work.*
 
-![Instructions or business definitions shown inside the workflow.](/case-study/07-contextual-help.webp)
+![Costing form with a help panel open beside it, explaining what the geographic zone field changes in the price.](/case-study/07-contextual-help.webp)
 
 *Guidance sits inside the workflow, where people need it.*
 
@@ -272,7 +272,7 @@ I rebuilt the ticketing process around a service relationship:
 
 Users only had to explain what they were trying to do and where they were stuck. Diagnosis, classification and communication were the support team's job. I worked with the developers to make room for support in their schedule, and encouraged Laurent to start each development review with outstanding support requests before discussing new projects.
 
-![Support workflow showing priority, SLA, owner and status, sensitive details removed.](/case-study/08-support-queue.webp)
+![Support queue with six requests, each with its requester, priority, due date, assigned developer and status, from in progress to resolved.](/case-study/08-support-queue.webp)
 
 *Everyone involved, from the requester to the developers to leadership, can see who owns a problem.*
 
