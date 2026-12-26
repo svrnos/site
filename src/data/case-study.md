@@ -47,7 +47,7 @@ It took about two hours. Marc went through the accounts one by one using Outlook
 
 > "So it can't be handed over."
 
-Then a practical problem came up. A prospect was due to send contact details by text message to Marc's work phone, and nobody else could receive them. In the end, Marc left his phone and laptop with Laurent.
+Then a practical problem came up. A prospect was due to send contact details by text message to Marc's work phone, and nobody else could receive them. In the end, Marc had to drive to Laurent's house to drop off his phone and laptop on his way out of town.
 
 After the meeting, Laurent searched the commercial correspondence and found two live opportunities that had not come up in the handover. I had already found two more in the company's existing system. Four opportunities had been missed in a single handover.
 
@@ -308,7 +308,7 @@ The handover ran through the whole engagement. The commercial team helped design
 
 ---
 
-## Chapter 8: Six weeks later
+## Chapter 8: After the handover
 
 At the end of October, the founder summed it up:
 
@@ -326,8 +326,6 @@ Marc suggested the same weekly slot we had used during the engagement.
 
 The same day, Laurent set up a separate review with Julien on operations: outstanding projects, delays, review cycles and delivery issues. They decided to start before the operational dashboard was even ready.
 
-In August, handing over the sales pipeline had taken a salesperson's laptop, his phone and two hours of his memory. By December, the founder was setting up the commercial review himself, built on shared records, and extending the same approach to operations.
-
 Six weeks after the engagement ended, the founder approached me with a proposal for a new four-month assignment: designing and launching a network of independent professionals and partner companies, supported by a digital platform intended to scale across industries and countries.
 
 He described the project as central to his vision for the company over the next ten years.
@@ -337,6 +335,22 @@ In his invitation, he wrote:
 > "Following our experience with Marius, I would be particularly happy to entrust you with this new venture, which I see as a major milestone in the company's history."
 >
 > Founder, December 2026
+
+### The next holiday handover
+
+On 21 December, Laurent and Marc held their weekly commercial review without me. They worked through the pipeline in Marius, went into individual opportunities, questioned the figures and agreed the next follow-ups. Marc called the change in how he organises his work a "game-changer". They also saw what still needed work: calls were rarely being logged, and Laurent looked for ways to make that easier.
+
+At the end, Marc mentioned that he would be off on 23 and 24 December, and asked:
+
+> "Should I give you my mobile phone?"
+
+In August, he had driven to Laurent's house to drop off his phone and his laptop. This time, Laurent told him to set an out-of-office message and direct anything urgent to him or to the shared commercial mailbox. That was the whole handover.
+
+Two days is not three weeks. But the pipeline, the correspondence and the next actions were already in shared records, and the two of them had just gone through them together.
+
+In August, the business depended on a salesperson reconstructing its commercial activity from memory. By December, the founder and his commercial lead were running it together, with the system and routines we had put in place.
+
+And they were doing it without me.
 
 <div class="encadre">
 
@@ -354,4 +368,4 @@ References available on request.
 
 </div>
 
-<small>Figures come from internal records kept during the engagement, including the 16 October commercial review. Quotes are translated from French. Results describe the commercial operation, not company-wide revenue or profit.</small>
+<small>Figures and observations come from internal records kept during and after the engagement, including the 16 October and 21 December commercial reviews. Quotes are translated from French. Results describe the commercial operation, not company-wide revenue or profit.</small>
